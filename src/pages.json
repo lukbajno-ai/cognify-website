@@ -1,0 +1,137 @@
+{
+  "andrzej": {
+    "title": "Andrzej",
+    "description": "Porządkuje kolejkę zadań, wykonuje je równolegle i pokazuje zespołowi wyniki na żywo.",
+    "parent": "case",
+    "translations": {
+      "en": "en/andrew/",
+      "de": "de/andreas/",
+      "fr": "fr/andre/",
+      "no": "no/anders/",
+      "hu": "hu/andras/"
+    }
+  },
+  "case": {
+    "title": "Portfolio",
+    "description": "Poznaj trzy projekty Cognify. Andrzej, TaskPilot i SocialBoost.",
+    "translations": {
+      "en": "en/#case",
+      "de": "de/#case",
+      "fr": "fr/#case",
+      "no": "no/#case",
+      "hu": "hu/#case"
+    }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Bezpłatna 45-minutowa rozmowa o wdrożeniu AI w Twojej firmie.",
+    "translations": {
+      "en": "en/#contact",
+      "de": "de/#contact",
+      "fr": "fr/#contact",
+      "no": "no/#contact",
+      "hu": "hu/#contact"
+    }
+  },
+  "home": {
+    "title": "Wdrożenia AI dla firm",
+    "description": "Automatyzujemy obsługę wiadomości, analizę dokumentów i raportowanie. Pierwszy prototyp na Twoich danych w 4 tygodnie.",
+    "translations": {
+      "en": "en/",
+      "de": "de/",
+      "fr": "fr/",
+      "no": "no/",
+      "hu": "hu/"
+    }
+  },
+  "kariera": {
+    "title": "Kariera",
+    "description": "Aktualne oferty pracy, staże i praktyki w Cognify.",
+    "translations": {
+      "en": "en/careers/",
+      "de": "de/careers/",
+      "fr": "fr/careers/",
+      "no": "no/careers/",
+      "hu": "hu/careers/"
+    }
+  },
+  "polityka-prywatnosci": {
+    "title": "Polityka prywatności",
+    "description": "Polityka prywatności Cognify Sp. z o.o.",
+    "translations": {
+      "en": "en/privacy/",
+      "de": "de/privacy/",
+      "fr": "fr/privacy/",
+      "no": "no/privacy/",
+      "hu": "hu/privacy/"
+    }
+  },
+  "process": {
+    "title": "Jak pracujemy",
+    "description": "Rozmowa, prototyp, wdrożenie i stała opieka nad systemem AI.",
+    "translations": {
+      "en": "en/#process",
+      "de": "de/#process",
+      "fr": "fr/#process",
+      "no": "no/#process",
+      "hu": "hu/#process"
+    }
+  },
+  "regulamin": {
+    "title": "Regulamin",
+    "description": "Regulamin świadczenia usług Cognify Sp. z o.o.",
+    "translations": {
+      "en": "en/terms/",
+      "de": "de/terms/",
+      "fr": "fr/terms/",
+      "no": "no/terms/",
+      "hu": "hu/terms/"
+    }
+  },
+  "socialboost": {
+    "title": "SocialBoost",
+    "description": "Wtyczka do przeglądarki do planowania publikacji i monitorowania reakcji w ponad 90 grupach.",
+    "parent": "case",
+    "translations": {
+      "en": "en/socialboost/",
+      "de": "de/socialboost/",
+      "fr": "fr/socialboost/",
+      "no": "no/socialboost/",
+      "hu": "hu/socialboost/"
+    }
+  },
+  "solutions": {
+    "title": "Co robimy",
+    "description": "Infrastruktura, wiedza firmowa, aplikacje i automatyzacja procesów w Twojej firmie.",
+    "translations": {
+      "en": "en/#solutions",
+      "de": "de/#solutions",
+      "fr": "fr/#solutions",
+      "no": "no/#solutions",
+      "hu": "hu/#solutions"
+    }
+  },
+  "stack": {
+    "title": "Jakość",
+    "description": "Jak testujemy systemy AI, monitorujemy odpowiedzi i kontrolujemy koszt operacji.",
+    "translations": {
+      "en": "en/#stack",
+      "de": "de/#stack",
+      "fr": "fr/#stack",
+      "no": "no/#stack",
+      "hu": "hu/#stack"
+    }
+  },
+  "taskpilot": {
+    "title": "TaskPilot",
+    "description": "Układa harmonogram, sprawdza zależności między zadaniami i ostrzega, gdy termin projektu jest zagrożony.",
+    "parent": "case",
+    "translations": {
+      "en": "en/taskpilot/",
+      "de": "de/taskpilot/",
+      "fr": "fr/taskpilot/",
+      "no": "no/taskpilot/",
+      "hu": "hu/taskpilot/"
+    }
+  }
+}

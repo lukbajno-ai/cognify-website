@@ -1,0 +1,20 @@
+{
+  "name": "cognify-website",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Strona Cognify.pl — polski prototyp",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && playwright test",
+    "check": "prettier --check . && npm test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "prettier": "3.8.1"
+  }
+}
