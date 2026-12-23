@@ -299,3 +299,26 @@ test('przenikanie przy zmianie zakładki respektuje ograniczenie ruchu', async (
   await page.goBack();
   await expect(page).toHaveURL(/\/process\/$/);
 });
+test('odnośniki z oferty otwierają właściwe przykłady i panele', async ({ page }) => {
+  for (const [target, selector] of [
+    ['stack', '#technologie'],
+    ['home', '#maildemo'],
+    ['taskpilot', '#panel'],
+    ['socialboost', '#panel'],
+    ['andrzej', '#panel'],
+  ]) {
+    await page.goto('/solutions/');
+    const href = (target === 'home' ? '/' : '/' + target + '/') + selector;
+    const link = page.locator('.examples-nav a[href$="' + href + '"]');
+    const details = link.locator('xpath=ancestor::details');
+    if ((await details.count()) && !(await link.isVisible()))
+      await details.locator('summary').click();
+    await link.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
+    await link.click();
+    await expect(page).toHaveURL(href);
+    await expect(page.locator(selector)).toBeInViewport();
+    if (target === 'home')
+      await expect(page.locator('#maildemo .proof')).toHaveAttribute('open', '');
+    if (selector === '#panel') await expect(page.locator('#panel')).toBeVisible();
+  }
+});
