@@ -7,7 +7,10 @@ function toggleMenu(show) {
   nav.classList.toggle('open', show);
   menu.querySelector('path').setAttribute('d', show ? 'M5 5l14 14M19 5 5 19' : 'M3 8h18M3 16h18');
 }
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
+menu.onclick = () => {
+  toggleMenu(!nav.classList.contains('open'));
+  if (nav.classList.contains('open')) nav.querySelector('a').focus({ preventScroll: true });
+};
 document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) toggleMenu(false);
 });
@@ -89,6 +92,28 @@ if ($('.example')) {
       }),
   );
 }
+// Ruch kursora nie wpływa na układ ani na przewijanie dotykowe.
+const pointer = matchMedia(
+  '(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)',
+);
+for (const surface of all('.hero,.proj')) {
+  const target = surface.querySelector('.art') ?? surface;
+  surface.addEventListener('pointermove', (e) => {
+    if (!pointer.matches || e.pointerType !== 'mouse') return;
+    const box = surface.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5,
+      y = (e.clientY - box.top) / box.height - 0.5;
+    target.style.setProperty('--x', x);
+    target.style.setProperty('--y', y);
+  });
+  const reset = () => {
+    target.style.removeProperty('--x');
+    target.style.removeProperty('--y');
+  };
+  surface.addEventListener('pointerleave', reset);
+  pointer.addEventListener('change', reset);
+}
+let separation = 0;
 if ($('.art')) {
   const art = $('.art'),
     canvas = art.querySelector('canvas'),
@@ -112,9 +137,38 @@ if ($('.art')) {
       (-355 * d - 67 * s + 25 * e - f * w * dx + g * 40 + 675) / 2,
     ];
   }
+  function strands(ms) {
+    if (!separation) return;
+    const gradient = ctx.createLinearGradient(150, 0, 1650, 0);
+    gradient.addColorStop(0, '#2fd9ff');
+    gradient.addColorStop(0.52, '#a294ff');
+    gradient.addColorStop(1, '#ff77bf');
+    ctx.strokeStyle = gradient;
+    for (let i = 0; i < 42; i++) {
+      const n = i / 41 - 0.5;
+      const wave = Math.sin(i * 0.15 + ms / 1900);
+      const start = 338 + 455 * n;
+      const split = n * separation * 450;
+      ctx.globalAlpha = separation * (0.14 + 0.15 * Math.cos(n * 4));
+      ctx.lineWidth = i % 7 === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(-10, start);
+      ctx.bezierCurveTo(445, start + 190 * wave, 636, 325 + split - wave * 64, 900, 330 + split);
+      ctx.bezierCurveTo(
+        1164,
+        335 + split + wave * 64,
+        1355,
+        675 - start - 190 * wave,
+        1810,
+        675 - start,
+      );
+      ctx.stroke();
+    }
+  }
   function frame(ms) {
     ctx.clearRect(0, 0, 1800, 675);
     ctx.globalCompositeOperation = 'lighter';
+    strands(ms);
     for (let j = 0; j < 42; j++) {
       const t = j * 2.39996 + ms * (0.00032 + 0.000055 * (j % 4)),
         u = 0.81 * Math.cos(j * 46.56),
@@ -122,7 +176,9 @@ if ($('.art')) {
       const [x, y] = coord(t, u, v),
         [x0, y0] = coord(t - 0.095, u, v);
       ctx.globalAlpha =
-        (0.28 + 0.7 * Math.pow(Math.sin(j + ms * 0.001), 4)) * (Math.cos(t) < 0 ? 0.4 : 1);
+        (1 - separation) *
+        (0.28 + 0.7 * Math.pow(Math.sin(j + ms * 0.001), 4)) *
+        (Math.cos(t) < 0 ? 0.4 : 1);
       const color = x < 800 ? '113,203,255' : x > 1200 ? '255,175,219' : '188,167,255';
       const line = ctx.createLinearGradient(x0, y0, x, y);
       line.addColorStop(0, 'rgba(' + color + ',0)');
@@ -420,7 +476,7 @@ if ($('.art')) {
     intro = all('.hero .tag,.hero h1'),
     bottom = all('.hero .desc,.hero .jump');
   const steps = all('.step'),
-    features = all('.features>div'),
+    features = all('.features>div,.tools>div,.workbench'),
     band = $('.band,.reach');
   const sculptures = all('.proj canvas,.showcase canvas,.team').map((el, i) => ({
     el,
@@ -451,6 +507,8 @@ if ($('.art')) {
       const distance = Math.max(0, Y - extra);
       const span = hero.offsetHeight - extra;
       const t = clamp(distance / span);
+      separation = ease(0.13, 0.64, t);
+      art.querySelector('img').style.opacity = 1 - 0.92 * separation;
       const p = ease(0.1, 0.99, t);
       const scale = 1 + (mobile ? 1.32 : 1.72) * p;
       const dy = Math.min(span, distance) * 0.81;
@@ -533,6 +591,8 @@ if ($('.art')) {
       }
     }
     if (!enabled) {
+      separation = 0;
+      if (art) art.querySelector('img').style.removeProperty('opacity');
       for (const el of [
         art,
         ...intro,
