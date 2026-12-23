@@ -65,6 +65,10 @@ for (const [slug, info] of Object.entries(pages)) {
     .replace(/\{\{(\w+)\}\}/g, (_, key) => escape(fields[key]))
     .replace('<!--NAV-->', () => nav)
     .replace('<!--LANGUAGES-->', () => links)
+    .replace(
+      '<!--DEMO-->',
+      info.parent === 'case' ? '<script defer src="../assets/demos.js"></script>' : '',
+    )
     .replace('<!--PAGE-->', () => read('src/pages/' + slug + '.html'));
   if (
     !output.includes('<h1') ||

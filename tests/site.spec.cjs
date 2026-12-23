@@ -95,3 +95,28 @@ test('przewijanie, wybór rozdziałów i ograniczanie ruchu', async ({ page }) =
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   }
 });
+test('interaktywne symulacje trzech projektów', async ({ page }) => {
+  await page.goto('/andrzej/');
+  await page.locator('.demo-link').click();
+  await page.locator('.queue button').click();
+  await expect(page.locator('.queue dd')).toHaveText(['0', '180', '20']);
+  await page.locator('.queue button').click();
+  await expect(page.locator('.queue button')).toBeEnabled();
+  await page.goto('/taskpilot/#demo');
+  await page.locator('#delay').press('End');
+  await expect(page.locator('.launch')).toHaveText('11');
+  await page.locator('#delay').press('Home');
+  await expect(page.locator('.launch')).toHaveText('08');
+  await page.goto('/socialboost/#demo');
+  const save = page.locator('.compose .pill');
+  await page.locator('#copy').fill('Test <b>publikacji</b>');
+  await expect(page.locator('.feed p')).toHaveText('Test <b>publikacji</b>');
+  await page.locator('.days button').first().click();
+  await page.locator('.days button').nth(2).click();
+  await expect(save).toBeDisabled();
+  await page.locator('.days button').last().click();
+  await save.click();
+  await expect(page.locator('.feed output')).toHaveText('✓ Pt.');
+  await page.locator('#copy').fill('Nowy wpis');
+  await expect(save).toBeEnabled();
+});

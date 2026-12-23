@@ -10,11 +10,12 @@
       <a class="pill" href="../contact/index.html?projekt=andrzej"
         >Porozmawiajmy o projekcie <svg aria-hidden="true"><use href="#up" /></svg
       ></a>
+      <a class="demo-link" href="#demo">Wypróbuj demo ↓</a>
     </div>
     <canvas aria-hidden="true" data-shape="0" width="840" height="510"></canvas>
   </div>
 </section>
-<section class="dim">
+<section class="dim" id="demo">
   <div class="inner chapter">
     <p class="eyebrow">Przykład zastosowania</p>
     <h2>Skrzynka po weekendzie</h2>
@@ -22,6 +23,40 @@
       Z 200 nowych wiadomości Andrzej przygotowuje 180 szkiców odpowiedzi. Pozostałe 20 oznacza do
       sprawdzenia. Pracownik zaczyna dzień od spraw, które wymagają jego decyzji.
     </p>
+    <div class="workbench" hidden>
+      <div class="bar">
+        <strong
+          ><svg aria-hidden="true"><use href="#sun" /></svg>Andrzej</strong
+        ><span>Symulacja</span>
+      </div>
+      <div class="console">
+        <div class="meter" aria-hidden="true">
+          <div><b>0</b> / 200</div>
+        </div>
+        <div class="queue">
+          <h3>Kolejka wiadomości</h3>
+          <dl>
+            <div>
+              <dt>W kolejce</dt>
+              <dd>200</dd>
+            </div>
+            <div>
+              <dt>Gotowe szkice</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt>Do sprawdzenia</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
+          <button class="pill" type="button">
+            <span>Przetwórz wiadomości</span><span hidden>Analiza w toku</span
+            ><span hidden>Uruchom ponownie</span>
+          </button>
+          <output class="sr-only"></output>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="inner chapter" id="mozliwosci">

@@ -10,11 +10,12 @@
       <a class="pill" href="../contact/index.html?projekt=socialboost"
         >Porozmawiajmy o projekcie <svg aria-hidden="true"><use href="#up" /></svg
       ></a>
+      <a class="demo-link" href="#demo">Wypróbuj demo ↓</a>
     </div>
     <canvas aria-hidden="true" data-shape="2" width="840" height="510"></canvas>
   </div>
 </section>
-<section class="dim">
+<section class="dim" id="demo">
   <div class="inner chapter">
     <p class="eyebrow">Przykład zastosowania</p>
     <h2>Tydzień publikacji w jednym planie</h2>
@@ -22,6 +23,43 @@
       Tworzysz wpis, wybierasz grupy, ustalasz daty. Po publikacji widzisz, gdzie pojawiło się
       najwięcej komentarzy i które wiadomości czekają na odpowiedź.
     </p>
+    <div class="workbench" hidden>
+      <div class="bar">
+        <strong
+          ><svg aria-hidden="true"><use href="#sun" /></svg>SocialBoost</strong
+        ><span>Symulacja</span>
+      </div>
+      <div class="console">
+        <div class="compose">
+          <label for="copy">Treść wpisu</label
+          ><textarea id="copy" rows="3" maxlength="200" required>
+W piątek pokażemy, jak AI pomaga nam porządkować skrzynkę. Dołącz do pokazu!</textarea
+          >
+          <fieldset>
+            <legend>Wybierz dni publikacji</legend>
+            <div class="days">
+              <button type="button" aria-pressed="true">Pon.</button
+              ><button type="button" aria-pressed="false">Wt.</button
+              ><button type="button" aria-pressed="true">Śr.</button
+              ><button type="button" aria-pressed="false">Czw.</button
+              ><button type="button" aria-pressed="false">Pt.</button>
+            </div>
+          </fieldset>
+          <button class="pill" type="button">Zaplanuj wpis</button>
+        </div>
+        <div class="post">
+          <h3><span>Podgląd</span><span hidden>Zaplanowane publikacje</span></h3>
+          <div class="feed">
+            <b
+              ><svg aria-hidden="true"><use href="#sun" /></svg>Cognify</b
+            >
+            <p></p>
+            <output></output>
+          </div>
+          <p class="small">Tylko symulacja. Wpis nie zostanie opublikowany.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="inner chapter" id="mozliwosci">
