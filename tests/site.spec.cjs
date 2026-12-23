@@ -363,6 +363,7 @@ test('wariant kontaktu dostosowuje pytania, zachowuje szkice i nie wysyła zapyt
     await page.locator('.review').click();
     await expect(draft).toBeFocused();
     await page.locator('.sample').click();
+    await expect(draft).toBeInViewport({ ratio: 0.8 });
     samples.add(await draft.inputValue());
     await page.locator('.change-topic').click();
   }

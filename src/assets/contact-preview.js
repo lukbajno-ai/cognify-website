@@ -50,7 +50,8 @@
   get('.sample').onclick = () => {
     message.value = message.placeholder;
     update();
-    message.focus();
+    message.focus({ preventScroll: true });
+    if (message.getBoundingClientRect().top < 68) message.scrollIntoView({ block: 'center' });
   };
   message.oninput = update;
   get('.change-topic').onclick = () => {

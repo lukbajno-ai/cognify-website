@@ -1,4 +1,8 @@
 /* Osobny wariant podglądowy kontaktu. */
+/* Zmiana kroku i walidacja mają od razu pokazywać właściwe pole. */
+:root {
+  scroll-behavior: auto;
+}
 .inquiry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
@@ -238,9 +242,14 @@
   border-top: 1px solid #fff2;
   font-size: 15px;
 }
+@keyframes inquiry-fade {
+  from {
+    opacity: 0.45;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .guide section:not([hidden]) {
-    animation: enter-page 0.24s ease-out;
+    animation: inquiry-fade 0.22s ease-out;
   }
 }
 @media (max-width: 980px) {
