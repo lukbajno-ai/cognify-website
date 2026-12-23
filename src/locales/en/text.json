@@ -296,13 +296,10 @@
   "Wypróbuj TaskPilot": "Try TaskPilot",
   "Wypróbuj SocialBoost": "Try SocialBoost",
   "Wypróbuj demo Andrzeja": "Try the Andrzej demo",
-  "Kontakt · Demo": "Contact · Demo",
   "Co chcesz zautomatyzować?": "What would you like to automate?",
   "Opisz zadanie.": "Describe the task.",
   "Podgląd zapytania": "Enquiry preview",
   "Wybierz jeden obszar. W kolejnym kroku podpowiemy, od czego zacząć opis.": "Choose one area. We’ll help you describe the task in the next step.",
-  "Użyj przykładu lub wpisz własny opis. Do testu użyj fikcyjnych danych.": "Use the example or write your own description. Use fictional contact details.",
-  "Tak wyglądałaby wiadomość do Cognify. Możesz jeszcze zmienić jej treść.": "Here’s how your message to Cognify would look. You can still edit it.",
   "Obsługa klienta": "Customer service",
   "Dokumenty i faktury": "Documents and invoices",
   "Raportowanie": "Reporting",
@@ -324,5 +321,7 @@
   "Po każdym spotkaniu przepisuję ustalenia do listy zadań. Chcę, żeby system przygotował listę z terminami do mojej akceptacji.": "After each meeting I copy decisions to a task list. I’d like the system to draft a list with deadlines for my approval.",
   "Edytuj zapytanie": "Edit enquiry",
   "Zacznij od nowa": "Start again",
-  "To tylko demo. Niczego nie wyślemy.": "This is a demo. Nothing will be sent."
+  "Napisz po swojemu lub dostosuj przykład. Podaj e-mail do odpowiedzi.": "Describe the task in your own words or adapt the example. Add an email address so we can reply.",
+  "Sprawdź treść i dane kontaktowe. Przed wysłaniem możesz je jeszcze zmienić.": "Check your message and contact details. You can still edit them before sending.",
+  "Firma i telefon (opcjonalnie)": "Company and phone (optional)"
 }

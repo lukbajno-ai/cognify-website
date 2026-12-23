@@ -296,13 +296,10 @@
   "Wypróbuj TaskPilot": "A TaskPilot kipróbálása",
   "Wypróbuj SocialBoost": "A SocialBoost kipróbálása",
   "Wypróbuj demo Andrzeja": "Az Andrzej kipróbálása",
-  "Kontakt · Demo": "Kapcsolat · Demó",
   "Co chcesz zautomatyzować?": "Mit szeretnél automatizálni?",
   "Opisz zadanie.": "Írd le a feladatot.",
   "Podgląd zapytania": "Az üzenet előnézete",
   "Wybierz jeden obszar. W kolejnym kroku podpowiemy, od czego zacząć opis.": "Válassz egy területet. A következő lépésben segítünk leírni a feladatot.",
-  "Użyj przykładu lub wpisz własny opis. Do testu użyj fikcyjnych danych.": "Használd a példát, vagy írj saját leírást. Kitalált elérhetőségeket adj meg.",
-  "Tak wyglądałaby wiadomość do Cognify. Możesz jeszcze zmienić jej treść.": "Így nézne ki a Cognify csapatának szánt üzeneted. Még szerkesztheted.",
   "Obsługa klienta": "Ügyfélszolgálat",
   "Dokumenty i faktury": "Dokumentumok és számlák",
   "Raportowanie": "Jelentések",
@@ -324,5 +321,7 @@
   "Po każdym spotkaniu przepisuję ustalenia do listy zadań. Chcę, żeby system przygotował listę z terminami do mojej akceptacji.": "Minden megbeszélés után feladatlistába írom a döntéseket. Szeretném, ha a rendszer határidőkkel együtt elkészítené a listát jóváhagyásra.",
   "Edytuj zapytanie": "Üzenet szerkesztése",
   "Zacznij od nowa": "Újrakezdés",
-  "To tylko demo. Niczego nie wyślemy.": "Ez csak egy demó. Semmit sem küldünk el."
+  "Napisz po swojemu lub dostosuj przykład. Podaj e-mail do odpowiedzi.": "Írd le a feladatot saját szavaiddal, vagy módosítsd a példát. Add meg az e-mail-címedet, hogy válaszolhassunk.",
+  "Sprawdź treść i dane kontaktowe. Przed wysłaniem możesz je jeszcze zmienić.": "Ellenőrizd az üzenetet és az elérhetőségeidet. Küldés előtt még módosíthatod őket.",
+  "Firma i telefon (opcjonalnie)": "Cég és telefonszám (nem kötelező)"
 }
