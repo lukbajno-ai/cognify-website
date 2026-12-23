@@ -45,20 +45,6 @@ if (current === 'home') {
   legacy();
   addEventListener('hashchange', legacy);
 }
-const form = $('#napisz');
-if (form) {
-  if (window.top !== window.self) {
-    form.target = '_blank';
-    form.rel = 'noopener';
-  }
-  const id = new URLSearchParams(location.search).get('projekt');
-  const projects = { andrzej: 'Andrzej', taskpilot: 'TaskPilot', socialboost: 'SocialBoost' };
-  if (Object.hasOwn(projects, id)) {
-    if (!form.elements.Message.value)
-      form.elements.Message.value = form.dataset.interest + ' ' + projects[id] + '. ';
-    for (const a of all('.lang a')) a.search = '?projekt=' + id;
-  }
-}
 if ($('.example')) {
   if (location.hash === '#maildemo') $('#maildemo .proof').open = true;
   const examples = all('.example'),
@@ -463,7 +449,7 @@ if ($('.art')) {
     bottom = all('.hero .desc,.hero .jump');
   const steps = all('.step'),
     features = all('.features>div,.tools>div,.workbench'),
-    band = $('.band,.reach');
+    band = $('.band');
   const sculptures = all('.proj canvas,.showcase canvas,.team').map((el, i) => ({
     el,
     i: el.classList.contains('team') ? 3 : Number(el.dataset.shape ?? i),
@@ -543,7 +529,7 @@ if ($('.art')) {
     if (band) {
       const r = band.getBoundingClientRect(),
         u = clamp((H - r.top) / (H + r.height));
-      band.style.setProperty('--shift', (u - 0.44) * (form ? 19 : 45) + '%');
+      band.style.setProperty('--shift', (u - 0.44) * 45 + '%');
       band.style.setProperty('--power', 0.2 + 0.8 * ease(0.04, 0.55, u));
     }
     if (reading)

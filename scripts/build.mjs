@@ -12,20 +12,16 @@ const base =
   '/';
 const indexable = process.env.INDEX_SITE === 'true';
 if (indexable && !process.env.SITE_URL) throw Error('Indeksowanie wymaga podania SITE_URL.');
-// Wariant kontaktu jest dostępny wyłącznie w podglądzie, poza menu i mapą strony.
-const demo = 'contact-preview';
-if (!indexable) pages[demo] = { ...pages.contact, parent: 'contact' };
 const version = createHash('sha256')
   .update(read('src/assets/site.css'))
   .update(read('src/assets/site.js'))
   .update(read('src/assets/demos.js'))
-  .update(read('src/assets/contact-preview.js'))
-  .update(read('src/assets/contact-preview.css'))
+  .update(read('src/assets/contact.js'))
+  .update(read('src/assets/contact.css'))
   .digest('hex')
   .slice(0, 10);
 const route = (code, slug) =>
-  (code === 'pl' ? '' : code + '/') +
-  (slug === 'home' ? '' : slug === demo ? 'contact/wybor/' : slug + '/');
+  (code === 'pl' ? '' : code + '/') + (slug === 'home' ? '' : slug + '/');
 function metadata(code, slug, title, description) {
   const url = base + route(code, slug);
   const image = base + 'assets/share/' + code + '/' + slug + '.jpg';
@@ -62,7 +58,7 @@ for (const code of codes) {
   const frame = html(layout);
   for (const [slug, info] of Object.entries(pages)) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw Error('Niepoprawna nazwa strony ' + slug);
-    const root = slug === 'home' ? './' : slug === demo ? '../../' : '../';
+    const root = slug === 'home' ? './' : '../';
     const siteRoot = code === 'pl' ? root : root + '../';
     const href = (key) => root + route('pl', key) + 'index.html';
     const nav = menu
@@ -100,15 +96,13 @@ for (const code of codes) {
       .replace('<!--PAGE-->', () => body)
       .replace(
         '<!--DEMO-->',
-        slug === demo
-          ? '<link rel="stylesheet" href="{{assets}}contact-preview.css?v={{version}}"/><script defer src="{{assets}}contact-preview.js?v={{version}}"></script>'
+        slug === 'contact'
+          ? '<link rel="stylesheet" href="{{assets}}contact.css?v={{version}}"/><script defer src="{{assets}}contact.js?v={{version}}"></script>'
           : info.parent === 'case'
             ? '<script defer src="{{assets}}demos.js?v={{version}}"></script>'
             : '',
       )
-      .replace('<!--META-->', () =>
-        metadata(code, slug === demo ? 'contact' : slug, title, description),
-      )
+      .replace('<!--META-->', () => metadata(code, slug, title, description))
       .replace(/\{\{(\w+)\}\}/g, (_, key) => {
         if (!Object.hasOwn(fields, key)) throw Error('Nieznane pole ' + key);
         return fields[key];
@@ -124,9 +118,19 @@ for (const [path, output] of results) {
   mkdirSync('dist/' + path, { recursive: true });
   writeFileSync('dist/' + path + 'index.html', output);
 }
-const sitemap = [...results.keys()]
-  .filter((path) => !path.endsWith('contact/wybor/'))
-  .map((path) => '<url><loc>' + escape(base + path) + '</loc></url>');
+// Zachowaj starsze linki do wersji próbnej bez dodawania ich do mapy witryny.
+for (const code of codes) {
+  const legacy = 'dist/' + route(code, 'contact') + 'wybor/';
+  const label = translator(code).translate(pages.contact.title);
+  mkdirSync(legacy, { recursive: true });
+  writeFileSync(
+    legacy + 'index.html',
+    `<!doctype html><html lang="${code}"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../"><title>${label}</title><a href="../">${label}</a></html>`,
+  );
+}
+const sitemap = [...results.keys()].map(
+  (path) => '<url><loc>' + escape(base + path) + '</loc></url>',
+);
 writeFileSync(
   'dist/sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

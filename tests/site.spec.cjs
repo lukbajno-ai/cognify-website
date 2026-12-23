@@ -61,7 +61,10 @@ test('menu, przykłady, portfolio i dane do kontaktu', async ({ page }) => {
     await page.locator('.proj').filter({ hasText: pages[slug].title }).click();
     await expect(page.locator('h1')).toHaveText(pages[slug].title);
     await page.locator('.showcase .pill').click();
-    await expect(page.locator('textarea')).toHaveValue(new RegExp(pages[slug].title));
+    await expect(page.locator('.compose-inquiry .project')).toHaveText(
+      new RegExp(pages[slug].title),
+    );
+    await expect(page.locator('textarea')).toHaveValue('');
     expect(await page.locator('form').evaluate((f) => f.checkValidity())).toBe(false);
     await page.locator('footer').getByText('Portfolio', { exact: true }).click();
   }
@@ -129,7 +132,17 @@ test('wysyłka formularza zatrzymana przed serwerem', async ({ page }) => {
   await expect(form).toHaveAttribute('action', destination);
   await form.locator('[name=Name]').fill('Test formularza');
   await form.locator('[name=Email]').fill('test@example.invalid');
-  await expect(form.locator('textarea')).toHaveValue(/TaskPilot/);
+  await form.locator('textarea').fill('Chcę planować terminy zadań w projekcie.');
+  await form.locator('summary').click();
+  await form.locator('[name=Company]').fill('Firma testowa');
+  await form.locator('[name=Phone]').fill('000000000');
+  await form.locator('.review').click();
+  await expect(form.locator('.sender')).toHaveText(
+    'Test formularza · test@example.invalid · Firma testowa · 000000000',
+  );
+  await expect(form.locator('.review-inquiry .project')).toContainText('TaskPilot');
+  await form.locator('[type=submit]').click();
+  await expect(form.locator('[name=Consent]')).toBeFocused();
   await expect(form.evaluate((el) => el.checkValidity())).resolves.toBe(false);
   await form.locator('[name=Consent]').check();
   const request = page.waitForRequest(destination);
@@ -140,7 +153,13 @@ test('wysyłka formularza zatrzymana przed serwerem', async ({ page }) => {
     Email: 'test@example.invalid',
     Name: 'Test formularza',
     Consent: 'Tak',
-    Message: expect.stringContaining('TaskPilot'),
+    Company: 'Firma testowa',
+    Phone: '000000000',
+    Message: expect.stringMatching(
+      /TaskPilot\.\s+Zarządzanie projektami\s+Chcę planować terminy zadań w projekcie\./,
+    ),
+    _next: 'https://cognify.pl/dziekujemy/',
+    _subject: 'Nowe zapytanie z cognify.pl',
     _honey: '',
   });
 });
@@ -322,11 +341,11 @@ test('odnośniki z oferty otwierają właściwe przykłady i panele', async ({ p
     if (selector === '#panel') await expect(page.locator('#panel')).toBeVisible();
   }
 });
-test('wariant kontaktu dostosowuje pytania, zachowuje szkice i nie wysyła zapytania', async ({
+test('kontakt dostosowuje pytania i zachowuje szkice do czasu wyczyszczenia', async ({
   page,
 }, info) => {
-  await page.goto('/contact/wybor/');
-  await expect(page.locator('form')).toHaveCount(0);
+  await page.goto('/contact/');
+  await expect(page.locator('#napisz')).toBeVisible();
   await expect(page.locator('.topics button')).toHaveCount(5);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   const posts = [];
@@ -371,35 +390,65 @@ test('wariant kontaktu dostosowuje pytania, zachowuje szkice i nie wysyła zapyt
   expect(samples.size).toBe(5);
   await topics.nth(1).click();
   await expect(draft).toHaveValue(/Faktury/);
+  const person = page.locator('[name=Name]'),
+    email = page.locator('[name=Email]');
+  await expect(person).toHaveValue('');
+  await expect(email).toHaveValue('');
   await shot(2);
+  await page.locator('.review').click();
+  await expect(person).toBeFocused();
+  await person.fill(' a ');
+  await page.locator('.review').click();
+  await expect(person).toBeFocused();
+  await person.fill('Osoba Testowa');
+  await email.fill('test');
+  await page.locator('.review').click();
+  await expect(email).toBeFocused();
+  await email.fill('osoba@example.invalid');
   await page.locator('.review').click();
   await expect(page.locator('.message-copy')).toHaveText(/Faktury/);
   await shot(3);
+  await page.locator('[name=Consent]').check();
   await page.locator('.edit').click();
   await draft.fill('Chcę weryfikować 100 faktur co tydzień.');
   await page.locator('.review').click();
   await expect(page.locator('.message-copy')).toContainText('100 faktur');
+  await expect(page.locator('[name=Consent]')).not.toBeChecked();
   await page.locator('.restart').click();
+  await expect(person).toHaveValue('');
+  await expect(email).toHaveValue('');
   await topics.nth(1).click();
   await expect(draft).toHaveValue('');
   expect(posts).toEqual([]);
-  expect(page.url()).toMatch(/contact\/wybor\/$/);
+  expect(page.url()).toMatch(/contact\/$/);
 });
-test('wersje językowe podglądu kontaktu są oddzielone od formularza', async ({ page }) => {
+test('stare adresy kierują do formularza w wybranym języku', async ({ page }) => {
+  await page.goto('/contact/wybor/');
+  await expect(page).toHaveURL(/\/contact\/$/);
   for (const lang of ['en', 'de', 'fr', 'hu', 'no']) {
     await page.goto('/' + lang + '/contact/wybor/');
+    await expect(page).toHaveURL(new RegExp('/' + lang + '/contact/$'));
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('.topics button')).toHaveCount(5);
     await page.locator('.topics button').first().click();
     await page.locator('.sample').click();
+    await page.locator('[name=Name]').fill('Osoba Testowa');
+    await page.locator('[name=Email]').fill('osoba@example.invalid');
     await page.locator('.review').click();
+    await expect(page.locator('[name=Consent]')).toBeVisible();
     await expect(page.locator('.message-copy')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await expect(page.locator('.actions .pill')).toHaveAttribute(
-      'href',
-      new RegExp('/' + lang + '/contact/$'),
-    );
+    await expect(page.locator('.actions .pill')).toHaveAttribute('href', '#napisz');
   }
+});
+
+test('zmiana tematu usuwa powiązanie z wybranym projektem', async ({ page }) => {
+  await page.goto('/contact/?projekt=taskpilot');
+  await page.locator('.change-topic').click();
+  await page.locator('.topics button').first().click();
+  await expect(page.locator('.project').first()).toBeHidden();
+  await expect(page).toHaveURL(/contact\/$/);
+  await expect(page.locator('.lang a[lang=en]')).not.toHaveAttribute('href', /projekt/);
 });
