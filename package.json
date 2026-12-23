@@ -1,8 +1,8 @@
 {
   "name": "cognify-website",
   "private": true,
-  "version": "3.0.0",
-  "description": "Strona Cognify.pl — polski prototyp",
+  "version": "4.0.0",
+  "description": "Strona Cognify.pl w sześciu językach",
   "engines": {
     "node": ">=22"
   },

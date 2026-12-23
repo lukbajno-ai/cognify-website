@@ -7,17 +7,26 @@
 - [x] Animacje zależne od przewijania, tryb ograniczonego ruchu.
 - [x] Wspólny szablon, odtwarzalna kompilacja, testy przeglądarkowe oraz konfiguracja CI.
 
+### Wersja 4.0.0
+
+- [x] Trzy demonstracje z przykładowymi danymi. Można uruchomić analizę, przesunąć termin i zaplanować wpis bez zewnętrznych usług. Zmiana `9607aaa`.
+- [x] Sekcja „Dlaczego Cognify?”, ruch kursora, przewijanie, ikony i stopka. Wersja z ograniczeniem ruchu zachowuje dostęp do treści. Zmiana `b88420c`.
+- [x] Sześć języków, formularz, 72 grafiki Open Graph, mapa witryny i mniejszy obraz na telefon. Zmiana `8a47ace`.
+- [x] Testy wyboru języka, obsługi klawiaturą, adresów i żądania formularza. Zmiana `f194544`.
+
+Kalkulator zwrotu z inwestycji i sekcja prezentująca zespół pozostają poza zakresem.
+
 ## Propozycje przed publikacją
 
 Poniższe zadania wymagają decyzji właściciela strony. Kolejność wynika z ich wpływu na publikację.
 
-| Priorytet     | Zadanie                                               | Warunek odbioru                                                                                               |
-| ------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Wysoki        | Potwierdzić treści i dane firmowe                     | Właściciel potwierdził czasy wdrożenia, ceny, dane rejestrowe, oferty pracy i opisy projektów.                |
-| Wysoki        | Uzgodnić obsługę zapytań                              | Zespół wybrał e-mail albo integrację z serwerem. Scenariusze sukcesu i błędów sprawdzono na danych testowych. |
-| Wysoki        | Zweryfikować prywatność i wymagania prawne            | Dokumenty odpowiadają faktycznym usługom, dostawcom i przetwarzaniu danych w formularzu.                      |
-| Średni        | Ustalić zakres wersji językowych                      | Odbiorca trafia do właściwej wersji każdej strony, a linki do starej witryny są świadomą decyzją.             |
-| Średni        | Sprawdzić dostępność i szybkość                       | Klawiatura, kontrast, wydajność animacji i układ na urządzeniach mobilnych zostały zweryfikowane.             |
-| Przed startem | Przygotować publikację i powrót do poprzedniej wersji | Sprawdzono adresy i przekierowania, mapę witryny, indeksowanie, kopię poprzedniej wersji i plan wycofania.    |
+| Priorytet     | Zadanie                                               | Warunek odbioru                                                                                            |
+| ------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Wysoki        | Potwierdzić treści i dane firmowe                     | Właściciel potwierdził czasy wdrożenia, ceny, dane rejestrowe, oferty pracy i opisy projektów.             |
+| Wysoki        | Zweryfikować doręczenie zapytania                     | Potwierdzono działanie contact-handler.php z docelowej domeny, obsługę błędu i odbiór wiadomości.          |
+| Wysoki        | Zweryfikować prywatność i wymagania prawne            | Dokumenty odpowiadają faktycznym usługom, dostawcom i przetwarzaniu danych w formularzu.                   |
+| Średni        | Sprawdzić na fizycznych urządzeniach                  | Zweryfikowano Safari iOS, Android, czytnik ekranu, kontrast i płynność przewijania.                        |
+| Średni        | Sprawdzić tłumaczenia                                 | Zatwierdzono opisy, formularz oraz tłumaczenia dokumentów we wszystkich językach.                          |
+| Przed startem | Przygotować publikację i powrót do poprzedniej wersji | Sprawdzono adresy i przekierowania, mapę witryny, indeksowanie, kopię poprzedniej wersji i plan wycofania. |
 
 Dla nowych zadań zapisz zakres, kryterium odbioru i odnośnik do zgłoszenia lub zmiany w Git.
