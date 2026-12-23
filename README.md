@@ -53,6 +53,14 @@ Jeżeli system ma już zgodną wersję Chromium, można użyć `CHROMIUM_PATH=/u
 - Przełącznik języka zachowuje bieżącą podstronę. Polska wersja jest w katalogu głównym. Pozostałe są pod `/en/`, `/de/`, `/fr/`, `/no/` i `/hu/`.
 - Indeksowanie wyłącza znacznik `noindex`. Projekt nie ma automatycznego wdrożenia na produkcję.
 
+## Podgląd kontaktu z wyborem tematu
+
+![Trzy kroki na telefonie](docs/media/Kontakt-v4.1.jpg)
+
+[Przetestuj wariant kontaktu](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/wybor/) i porównaj go z [obecnym formularzem](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/). Wybierz „Dokumenty i faktury”, kliknij „Wstaw przykład”, a następnie „Zobacz podsumowanie”. Możesz edytować opis, zmienić temat i wrócić do wcześniejszego szkicu. „Zacznij od nowa” czyści szkice.
+
+Wariant używa fikcyjnych danych i działa tylko w pamięci otwartej strony. Nie ma połączenia z serwerem pocztowym. Zawartość [HTML](src/pages/contact-preview.html), [style](src/assets/contact-preview.css) i [logika](src/assets/contact-preview.js) są oddzielone od zwykłego formularza. Wersja demonstracyjna dodaje do podglądu sześć adresów poza mapą witryny. Kompilacja z włączonym indeksowaniem pomija te podstrony.
+
 ## Utrzymanie wersji językowych i SEO
 
 Każdy wpis w plikach `src/locales/*/text.json` łączy polski fragment z tłumaczeniem. Po zmianie tekstu zaktualizuj pięć słowników. Generator zgłosi brakujący wpis. Nazwy własne bez tłumaczenia definiuje [scripts/locales.mjs](scripts/locales.mjs). Dokumenty prawne są osobnymi plikami HTML.
