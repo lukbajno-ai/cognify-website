@@ -2374,3 +2374,52 @@ main:focus {
     font-size: min(12vw, 76px);
   }
 }
+
+/* Krótkie przenikanie podstron. Przeglądarka zachowuje nawigację, historię i kotwice. */
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    view-transition-name: navigation;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition-group(navigation) {
+    animation-duration: 160ms;
+  }
+  :root:active-view-transition .chapter:first-child,
+  :root:active-view-transition .hero h1 {
+    animation: none;
+  }
+}
+/* Skróty z oferty działają również w zwijanych opisach. */
+.examples-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.examples-nav .more {
+  min-height: 40px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  color: var(--tint, #acccff);
+}
+.examples-nav .more:is(:hover, :focus-visible) {
+  color: white;
+}
+.choice details .examples-nav {
+  margin: -14px 0 18px 40px;
+}
+@media (max-width: 990px) {
+  .choice details .examples-nav {
+    margin-left: 31px;
+  }
+}
+@media (max-width: 760px) {
+  .beat .examples-nav a {
+    scroll-margin-top: calc(var(--frame) + 32px);
+  }
+}
+#panel,
+#maildemo {
+  scroll-margin-block-start: 18px;
+}

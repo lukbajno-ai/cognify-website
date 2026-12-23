@@ -7,6 +7,13 @@
 - [x] Animacje zależne od przewijania, tryb ograniczonego ruchu.
 - [x] Wspólny szablon, odtwarzalna kompilacja, testy przeglądarkowe oraz konfiguracja CI.
 
+### Wersja 4.1.0
+
+- [x] Przejścia między podstronami podczas nawigacji. Powrót działa przez historię przeglądarki, a preferencja ograniczenia ruchu wyłącza efekt. Zmiana `90e52e4`.
+- [x] Bezpośrednie odnośniki do demonstracji i przykładów w „Co robimy”. Test otwiera pięć celów z wersji przewijanej i rozwijanej. Zmiana `c3f3ceb`.
+- [x] Oddzielny podgląd kontaktu z wyborem obszaru, własnymi pytaniami i edytowalnym podsumowaniem. Podgląd nie wysyła wiadomości. Zmiana `3f0b755`.
+- [ ] Po ocenie wariantu podjąć decyzję, czy zmienić domyślną ścieżkę kontaktu. Przed ewentualnym wdrożeniem zastąpić fikcyjne dane pustymi polami i połączyć podsumowanie z właściwym formularzem, zgodą i obsługą wysyłki.
+
 ### Wersja 4.0.1
 
 - [x] Usunąć widoczną krawędź poświaty nad stopką i wyrównać nagłówki do treści. Test w [scenariuszach przeglądarkowych](../tests/site.spec.cjs) sprawdza ciągłość koloru w dolnym marginesie pięciu sekcji po przewinięciu w dół i z powrotem. Obejmuje widok komputerowy, mobilny oraz ograniczenie ruchu.

@@ -60,6 +60,7 @@ if (form) {
   }
 }
 if ($('.example')) {
+  if (location.hash === '#maildemo') $('#maildemo .proof').open = true;
   const examples = all('.example'),
     buttons = all('.tabs button'),
     descriptions = all('#przyklady .explain');
@@ -403,6 +404,8 @@ if ($('.art')) {
         h,
         detail.querySelector('p').cloneNode(true),
       );
+      const links = detail.querySelector('.examples-nav');
+      if (links) part.append(links.cloneNode(true));
       story.append(part);
       chapters.push(part);
       const dot = document.createElement('button');

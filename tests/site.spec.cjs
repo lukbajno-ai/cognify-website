@@ -269,3 +269,137 @@ test('ciągłość poświaty nad stopką przy przewijaniu w obu kierunkach', asy
     }
   }
 });
+
+test('przenikanie przy zmianie zakładki respektuje ograniczenie ruchu', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (event) => {
+      if (event.viewTransition) {
+        document.documentElement.dataset.transition = 'start';
+        event.viewTransition.ready.then(
+          () => {
+            document.documentElement.dataset.transition = 'ready';
+          },
+          () => {
+            document.documentElement.dataset.transition = 'skipped';
+          },
+        );
+      }
+    });
+  });
+  await page.goto('/process/');
+  const supports = await page.evaluate(
+    () => 'onpagereveal' in window && 'CSSViewTransitionRule' in window,
+  );
+  if (await page.locator('.menu').isVisible()) await page.locator('.menu').click();
+  await page.locator('nav a[href*="/solutions/"]').click();
+  await expect(page).toHaveURL(/\/solutions\/$/);
+  if (supports && info.project.name !== 'compact')
+    await expect(page.locator('html')).toHaveAttribute('data-transition', 'ready');
+  else await expect(page.locator('html')).not.toHaveAttribute('data-transition', 'ready');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/process\/$/);
+});
+test('odnośniki z oferty otwierają właściwe przykłady i panele', async ({ page }) => {
+  for (const [target, selector] of [
+    ['stack', '#technologie'],
+    ['home', '#maildemo'],
+    ['taskpilot', '#panel'],
+    ['socialboost', '#panel'],
+    ['andrzej', '#panel'],
+  ]) {
+    await page.goto('/solutions/');
+    const href = (target === 'home' ? '/' : '/' + target + '/') + selector;
+    const link = page.locator('.examples-nav a[href$="' + href + '"]');
+    const details = link.locator('xpath=ancestor::details');
+    if ((await details.count()) && !(await link.isVisible()))
+      await details.locator('summary').click();
+    await link.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
+    await link.click();
+    await expect(page).toHaveURL(href);
+    await expect(page.locator(selector)).toBeInViewport();
+    if (target === 'home')
+      await expect(page.locator('#maildemo .proof')).toHaveAttribute('open', '');
+    if (selector === '#panel') await expect(page.locator('#panel')).toBeVisible();
+  }
+});
+test('wariant kontaktu dostosowuje pytania, zachowuje szkice i nie wysyła zapytania', async ({
+  page,
+}, info) => {
+  await page.goto('/contact/wybor/');
+  await expect(page.locator('form')).toHaveCount(0);
+  await expect(page.locator('.topics button')).toHaveCount(5);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+  const posts = [];
+  await page.route('**/*', (route) => {
+    if (route.request().method() === 'POST') {
+      posts.push(route.request().url());
+      return route.abort();
+    }
+    return route.continue();
+  });
+  const topics = page.locator('.topics button');
+  const draft = page.locator('#draft');
+  const questions = new Set(),
+    samples = new Set();
+  const shot = async (n) => {
+    await page.evaluate(async () => {
+      await Promise.allSettled(document.getAnimations().map((anim) => anim.finished));
+    });
+    await info.attach('kontakt-' + n, { body: await page.screenshot(), contentType: 'image/png' });
+  };
+  await page.evaluate(() => document.fonts.ready);
+  await shot(1);
+  for (const i of [1, 0, 2, 3, 4]) {
+    await topics.nth(i).press('Enter');
+    await expect(page.locator('.topic-line strong')).toHaveText(
+      await topics
+        .nth(i)
+        .textContent()
+        .then((s) => s.trim()),
+    );
+    const question = page.locator('label[for=draft] span:visible');
+    questions.add(await question.innerText());
+    await expect(draft).toHaveValue('');
+    await page.locator('.review').click();
+    await expect(draft).toBeFocused();
+    await page.locator('.sample').click();
+    await expect(draft).toBeInViewport({ ratio: 0.8 });
+    samples.add(await draft.inputValue());
+    await page.locator('.change-topic').click();
+  }
+  expect(questions.size).toBe(5);
+  expect(samples.size).toBe(5);
+  await topics.nth(1).click();
+  await expect(draft).toHaveValue(/Faktury/);
+  await shot(2);
+  await page.locator('.review').click();
+  await expect(page.locator('.message-copy')).toHaveText(/Faktury/);
+  await shot(3);
+  await page.locator('.edit').click();
+  await draft.fill('Chcę weryfikować 100 faktur co tydzień.');
+  await page.locator('.review').click();
+  await expect(page.locator('.message-copy')).toContainText('100 faktur');
+  await page.locator('.restart').click();
+  await topics.nth(1).click();
+  await expect(draft).toHaveValue('');
+  expect(posts).toEqual([]);
+  expect(page.url()).toMatch(/contact\/wybor\/$/);
+});
+test('wersje językowe podglądu kontaktu są oddzielone od formularza', async ({ page }) => {
+  for (const lang of ['en', 'de', 'fr', 'hu', 'no']) {
+    await page.goto('/' + lang + '/contact/wybor/');
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.topics button')).toHaveCount(5);
+    await page.locator('.topics button').first().click();
+    await page.locator('.sample').click();
+    await page.locator('.review').click();
+    await expect(page.locator('.message-copy')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await expect(page.locator('.actions .pill')).toHaveAttribute(
+      'href',
+      new RegExp('/' + lang + '/contact/$'),
+    );
+  }
+});

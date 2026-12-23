@@ -1,5 +1,11 @@
 # Historia zmian
 
+## v4.1.0 — przejścia, przykłady w ofercie i wariant kontaktu
+
+- Dodano przenikanie podstron trwające 280 ms w przeglądarkach obsługujących przejścia między dokumentami. Efekt pozostaje wyłączony przy ograniczeniu ruchu.
+- W „Co robimy” każdy opis ma bezpośredni odnośnik do technologii, źródła odpowiedzi lub interaktywnego panelu produktu.
+- Pod adresem `/contact/wybor/` można przetestować pięć tematów, dostosowane pytania i podsumowanie zapytania. Wersja próbna działa w sześciu językach, poza menu, mapą witryny i kompilacją produkcyjną. Zwykła strona kontaktu pozostaje dostępna pod adresem `/contact/`.
+
 ## v4.0.1 — ciągła poświata nad stopką
 
 - Usunięto pionowe odcięcie tła podczas przewijania. Teraz przesuwają się środki gradientów, a warstwa pozostaje na miejscu. Zmiana obejmuje stronę główną, „Co robimy”, „Jak pracujemy”, „Jakość”, portfolio i tło formularza.
