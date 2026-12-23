@@ -528,10 +528,6 @@ details p {
     radial-gradient(ellipse 52% 90% at 50% 112%, #47305ca8, transparent),
     radial-gradient(ellipse 40% 74% at 33% 110%, #163b6480, transparent), #09090d;
 }
-.contact h2 {
-  max-width: 960px;
-  margin: auto;
-}
 .contact p {
   max-width: 710px;
   margin: 24px auto 35px;
@@ -1614,10 +1610,14 @@ nav.open {
     inset: 0;
     pointer-events: none;
     z-index: -1;
+    /* Ruch środka gradientu nie odsłania krawędzi warstwy przy przewijaniu. */
     background:
-      radial-gradient(ellipse 42% 100% at 45% 108%, #673a87a8, transparent),
-      radial-gradient(ellipse 35% 83% at 28% 100%, #1b528e97, transparent);
-    transform: translate3d(var(--shift, 0%), 0, 0);
+      radial-gradient(
+        ellipse 42% 100% at calc(45% + var(--shift, 0%)) 108%,
+        #673a87a8,
+        transparent
+      ),
+      radial-gradient(ellipse 35% 83% at calc(28% + var(--shift, 0%)) 100%, #1b528e97, transparent);
     opacity: var(--power, 0.5);
   }
   .playing .reach {
@@ -1625,8 +1625,13 @@ nav.open {
     isolation: isolate;
   }
   .playing .reach:before {
-    inset: -1% 0 0 -5%;
-    background: radial-gradient(ellipse 45% 50% at 25% 60%, #30305f6e, transparent);
+    /* Formularz jest w węższej kolumnie, poświata wypełnia cały ekran. */
+    inset: -1% calc(50% - 50vw) 0;
+    background: radial-gradient(
+      ellipse min(42vw, 540px) 50% at calc(50% - min(25vw, 325px) + var(--shift, 0%)) 60%,
+      #30305f6e,
+      transparent
+    );
   }
   .playing .steps {
     --line: #87cdff;
