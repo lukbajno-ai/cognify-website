@@ -20,6 +20,9 @@ module.exports = defineConfig({
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
-    { name: 'compact', use: { viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' } },
+    {
+      name: 'compact',
+      use: { viewport: { width: 320, height: 568 }, contextOptions: { reducedMotion: 'reduce' } },
+    },
   ],
 });

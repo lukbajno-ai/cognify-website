@@ -215,3 +215,57 @@ test('72 adresy, metadane, wersje językowe i szerokość tekstu', async ({ page
     expect.soft(failures, path).toEqual([]);
   }
 });
+
+test('ciągłość poświaty nad stopką przy przewijaniu w obu kierunkach', async ({ page }, info) => {
+  for (const route of ['/solutions/', '/process/', '/', '/case/', '/stack/']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(
+      info.project.name === 'compact',
+    );
+    const band = page.locator('.band');
+    const heading = await band.locator('h2').boundingBox();
+    const row = await band.locator('.inner').boundingBox();
+    expect(heading.x).toBeCloseTo(row.x, 0);
+    if (page.viewportSize().width <= 760) {
+      const button = await band.locator('a').boundingBox();
+      expect(button.x).toBeCloseTo(heading.x, 0);
+    }
+    for (const block of ['end', 'start', 'end']) {
+      await band.evaluate(async (el, block) => {
+        el.scrollIntoView({ block, behavior: 'instant' });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }, block);
+      const box = await band.boundingBox();
+      // Próbka z dolnego marginesu obejmuje sam gradient, bez tekstu i przycisku.
+      const strip = await page.screenshot({
+        clip: {
+          x: 0,
+          y: Math.floor(box.y + box.height) - 16,
+          width: page.viewportSize().width,
+          height: 2,
+        },
+      });
+      const jump = await page.evaluate(async (data) => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, image.width, 1).data;
+        let delta = 0;
+        for (let i = 4; i < pixels.length; i++)
+          delta = Math.max(delta, Math.abs(pixels[i] - pixels[i - 4]));
+        return delta;
+      }, strip.toString('base64'));
+      if (block === 'start')
+        await info.attach(route.split('/')[1] || 'home', {
+          body: await page.screenshot({ clip: box }),
+          contentType: 'image/png',
+        });
+      expect.soft(jump, route + ' ' + block).toBeLessThanOrEqual(4);
+    }
+  }
+});
