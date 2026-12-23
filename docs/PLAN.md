@@ -7,12 +7,16 @@
 - [x] Animacje zależne od przewijania, tryb ograniczonego ruchu.
 - [x] Wspólny szablon, odtwarzalna kompilacja, testy przeglądarkowe oraz konfiguracja CI.
 
+### Wersja 4.2.0
+
+- [x] Ustawić kontakt w trzech krokach jako domyślny w sześciu językach. Pola danych pozostają puste, a podsumowanie pozwala wrócić do edycji i wymaga zgody przed wysłaniem. Zmiana `fd95183`.
+- [x] Sprawdzić treść żądania POST, wybór projektu, szkice, walidację, zgodę i przekierowania dawnych odnośników. Zmiana `53ff895`. Weryfikacja doręczenia pozostaje w planie przed publikacją na cognify.pl.
+
 ### Wersja 4.1.0
 
 - [x] Przejścia między podstronami podczas nawigacji. Powrót działa przez historię przeglądarki, a preferencja ograniczenia ruchu wyłącza efekt. Zmiana `90e52e4`.
 - [x] Bezpośrednie odnośniki do demonstracji i przykładów w „Co robimy”. Test otwiera pięć celów z wersji przewijanej i rozwijanej. Zmiana `c3f3ceb`.
 - [x] Oddzielny podgląd kontaktu z wyborem obszaru, własnymi pytaniami i edytowalnym podsumowaniem. Podgląd nie wysyła wiadomości. Zmiana `3f0b755`.
-- [ ] Po ocenie wariantu podjąć decyzję, czy zmienić domyślną ścieżkę kontaktu. Przed ewentualnym wdrożeniem zastąpić fikcyjne dane pustymi polami i połączyć podsumowanie z właściwym formularzem, zgodą i obsługą wysyłki.
 
 ### Wersja 4.0.1
 

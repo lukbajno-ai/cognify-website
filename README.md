@@ -26,7 +26,7 @@ Otwórz [localhost na porcie 3000](http://127.0.0.1:3000/). Serwer wyświetla za
 | Tytuły, opisy i powiązania stron              | [src/pages.json](src/pages.json)           |
 | Kolejność zakładek i generowanie stron        | [scripts/build.mjs](scripts/build.mjs)     |
 | Wygląd na komputerze i telefonie              | [src/assets/site.css](src/assets/site.css) |
-| Animacje, menu i obsługa formularza           | [src/assets/site.js](src/assets/site.js)   |
+| Animacje i menu                               | [src/assets/site.js](src/assets/site.js)   |
 | Tłumaczenia i zagraniczne wersje dokumentów   | [src/locales/](src/locales/)               |
 | Demonstracje produktów                        | [src/assets/demos.js](src/assets/demos.js) |
 | Scenariusze testowe                           | [tests/site.spec.cjs](tests/site.spec.cjs) |
@@ -53,13 +53,17 @@ Jeżeli system ma już zgodną wersję Chromium, można użyć `CHROMIUM_PATH=/u
 - Przełącznik języka zachowuje bieżącą podstronę. Polska wersja jest w katalogu głównym. Pozostałe są pod `/en/`, `/de/`, `/fr/`, `/no/` i `/hu/`.
 - Indeksowanie wyłącza znacznik `noindex`. Projekt nie ma automatycznego wdrożenia na produkcję.
 
-## Podgląd kontaktu z wyborem tematu
+## Kontakt w trzech krokach
 
-![Trzy kroki na telefonie](docs/media/Kontakt-v4.1.jpg)
+![Trzy kroki na telefonie](docs/media/Kontakt-v4.2.jpg)
 
-[Przetestuj wariant kontaktu](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/wybor/) i porównaj go z [obecnym formularzem](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/). Wybierz „Dokumenty i faktury”, kliknij „Wstaw przykład”, a następnie „Zobacz podsumowanie”. Możesz edytować opis, zmienić temat i wrócić do wcześniejszego szkicu. „Zacznij od nowa” czyści szkice.
+1. Otwórz [Kontakt](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/) i wybierz jeden z pięciu tematów. Link z portfolio otwiera od razu opis z nazwą projektu.
+2. Napisz, co chcesz zautomatyzować, albo wybierz „Wstaw przykład” i dostosuj tekst. Wpisz imię, nazwisko i e-mail. Firmę i telefon możesz dodać w rozwijanej sekcji.
+3. Kliknij „Zobacz podsumowanie”. Możesz wrócić do edycji lub wyczyścić wszystkie szkice. Po zaznaczeniu zgody przycisk „Wyślij zapytanie” przekazuje dane do Cognify. Aby obejrzeć formularz bez wysyłania, zakończ na podsumowaniu.
 
-Wariant używa fikcyjnych danych i działa tylko w pamięci otwartej strony. Nie ma połączenia z serwerem pocztowym. Zawartość [HTML](src/pages/contact-preview.html), [style](src/assets/contact-preview.css) i [logika](src/assets/contact-preview.js) są oddzielone od zwykłego formularza. Wersja demonstracyjna dodaje do podglądu sześć adresów poza mapą witryny. Kompilacja z włączonym indeksowaniem pomija te podstrony.
+Szkice pozostają w pamięci otwartej strony. Zmiana tematu usuwa powiązanie z wybranym projektem. Stare odnośniki do `/contact/wybor/` kierują do formularza w odpowiednim języku. Mapa witryny zawiera 72 strony.
+
+Pliki formularza obejmują [szablon HTML](src/pages/contact.html), [style](src/assets/contact.css) oraz [obsługę kroków i wysyłki](src/assets/contact.js). Testy sprawdzają zawartość żądania POST bez dostarczania wiadomości.
 
 ## Utrzymanie wersji językowych i SEO
 

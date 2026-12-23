@@ -1,5 +1,11 @@
 # Historia zmian
 
+## v4.2.0 — kontakt w trzech krokach
+
+- W zakładce „Kontakt” można wybrać temat, opisać zadanie i sprawdzić wiadomość przed wysłaniem. Każdy temat ma własne pytanie, przykład i szkic.
+- Dane kontaktowe wpisuje użytkownik. Firma i telefon są opcjonalne. Wysyłka do dotychczasowego adresu Cognify wymaga zgody, którą trzeba ponownie zaznaczyć po edycji.
+- Linki z portfolio otwierają drugi krok i dołączają nazwę projektu do zapytania. Dawne adresy wariantu próbnego kierują do formularza we właściwym języku.
+
 ## v4.1.0 — przejścia, przykłady w ofercie i wariant kontaktu
 
 - Dodano przenikanie podstron trwające 280 ms w przeglądarkach obsługujących przejścia między dokumentami. Efekt pozostaje wyłączony przy ograniczeniu ruchu.
