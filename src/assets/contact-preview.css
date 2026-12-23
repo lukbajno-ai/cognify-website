@@ -189,6 +189,8 @@
 }
 .guide textarea {
   min-height: 124px;
+  field-sizing: content;
+  max-height: 13em;
   background: #07070b;
   border-color: #393945;
 }
@@ -280,6 +282,29 @@
   .inquiry {
     padding-block: 30px 48px;
     gap: 22px;
+  }
+  .inquiry[data-step='2'] {
+    padding-top: 18px;
+    gap: 16px;
+  }
+  .inquiry[data-step='2'] .eyebrow {
+    display: none;
+  }
+  .inquiry[data-step='2'] .lead {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .inquiry[data-step='2'] .counter {
+    margin-bottom: 10px;
+  }
+  .guide textarea {
+    min-height: 145px;
+  }
+  .guide .review {
+    margin-top: 16px;
+  }
+  .guide input:not([hidden]) {
+    padding: 10px;
   }
   .inquiry h1 {
     font-size: clamp(27px, 7.8vw, 40px);
