@@ -1,5 +1,11 @@
 # Historia zmian
 
+## v4.0.1 — ciągła poświata nad stopką
+
+- Usunięto pionowe odcięcie tła podczas przewijania. Teraz przesuwają się środki gradientów, a warstwa pozostaje na miejscu. Zmiana obejmuje stronę główną, „Co robimy”, „Jak pracujemy”, „Jakość”, portfolio i tło formularza.
+- Wyrównano nagłówki nad stopką do lewej krawędzi treści i przycisków na telefonach.
+- Dodano test ciągłości kolorów przy przewijaniu w obu kierunkach. Poprawiono domyślne ustawienie ograniczenia ruchu dla ekranu 320 px w Playwright.
+
 ## v4.0.0 — interaktywne portfolio i sześć języków
 
 - Demonstracje skrzynki Andrzeja, harmonogramu TaskPilot i planera SocialBoost w przeglądarce.
