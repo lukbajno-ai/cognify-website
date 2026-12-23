@@ -3,11 +3,15 @@
     <p class="tag">Wdrożenia AI dla firm</p>
     <h1>Mniej rutyny. <span>Więcej czasu.</span></h1>
     <div class="art">
-      <img src="./assets/flow.webp" fetchpriority="high" alt="" width="2600" height="975" /><canvas
-        aria-hidden="true"
-        width="1800"
-        height="675"
-      ></canvas>
+      <picture
+        ><source media="(max-width: 760px)" srcset="{{assets}}flow-small.webp" />
+        <img
+          src="{{assets}}flow.webp"
+          fetchpriority="high"
+          alt=""
+          width="2600"
+          height="975" /></picture
+      ><canvas aria-hidden="true" width="1800" height="675"></canvas>
     </div>
     <p class="desc">
       Automatyzujemy obsługę wiadomości, analizę dokumentów i&nbsp;raportowanie. <br /><strong
@@ -139,6 +143,14 @@
       <p class="explain">
         <strong>AI znajduje właściwy zapis w regulaminie i pisze odpowiedź.</strong> Przed wysłaniem
         możesz sprawdzić źródło i poprawić treść.
+      </p>
+      <p class="explain" hidden>
+        <strong>AI odczytuje fakturę i porównuje kwotę z limitem.</strong> Kierownik sprawdza
+        dokument i decyduje o płatności.
+      </p>
+      <p class="explain" hidden>
+        <strong>AI zestawia dane z CRM i wskazuje zaległości.</strong> Ty ustalasz kolejność pracy
+        zespołu.
       </p>
     </div>
     <p class="small">Symulacja na przykładowych danych.</p>

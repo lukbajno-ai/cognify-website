@@ -47,47 +47,30 @@ if (current === 'home') {
 }
 const form = $('#napisz');
 if (form) {
-  const project = { andrzej: 'Andrzej', taskpilot: 'TaskPilot', socialboost: 'SocialBoost' }[
-    new URLSearchParams(location.search).get('projekt')
-  ];
-  if (typeof project === 'string')
-    form.elements.message.value = 'Interesuje mnie projekt ' + project + '. ';
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const draft = [
-      data.get('message'),
-      '',
-      [data.get('name'), data.get('company'), data.get('email'), data.get('phone')]
-        .filter(Boolean)
-        .join('\n'),
-      '',
-      'Wyrażam zgodę na przetwarzanie moich danych przez Cognify Sp. z o.o. w celu kontaktu w sprawie zapytania.',
-    ].join('\n');
-    location.href =
-      'mailto:kontakt@cognify.pl?subject=' +
-      encodeURIComponent('Rozmowa o wdrożeniu AI') +
-      '&body=' +
-      encodeURIComponent(draft);
-  });
+  if (window.top !== window.self) {
+    form.target = '_blank';
+    form.rel = 'noopener';
+  }
+  const id = new URLSearchParams(location.search).get('projekt');
+  const projects = { andrzej: 'Andrzej', taskpilot: 'TaskPilot', socialboost: 'SocialBoost' };
+  if (Object.hasOwn(projects, id)) {
+    if (!form.elements.Message.value)
+      form.elements.Message.value = form.dataset.interest + ' ' + projects[id] + '. ';
+    for (const a of all('.lang a')) a.search = '?projekt=' + id;
+  }
 }
 if ($('.example')) {
   const examples = all('.example'),
     buttons = all('.tabs button'),
-    desc = $('#przyklady .explain');
-  const texts = [
-    desc.innerHTML,
-    '<strong>AI odczytuje fakturę i porównuje kwotę z limitem.</strong> Kierownik sprawdza dokument i decyduje o płatności.',
-    '<strong>AI zestawia dane z CRM i wskazuje zaległości.</strong> Ty ustalasz kolejność pracy zespołu.',
-  ];
+    descriptions = all('#przyklady .explain');
   buttons.forEach(
     (b, i) =>
       (b.onclick = () => {
         buttons.forEach((el, j) => {
           el.setAttribute('aria-pressed', j === i);
-          examples[j].hidden = j !== i;
+          examples[j].hidden = descriptions[j].hidden = j !== i;
         });
-        desc.innerHTML = texts[i];
+
         $('.scene').style.setProperty('--glow', ['#5351b3', '#226c85', '#8e386c'][i]);
       }),
   );

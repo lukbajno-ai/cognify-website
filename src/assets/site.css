@@ -881,7 +881,7 @@ nav a[aria-current]:after {
   border-radius: 10px;
 }
 .lang a:hover,
-.lang a[lang='pl'] {
+.lang a[aria-current] {
   background: #ffffff12;
 }
 .branch {
@@ -1183,7 +1183,7 @@ label {
   font-size: 14px;
   font-weight: 500;
 }
-input,
+input:not([hidden]),
 textarea {
   width: 100%;
   border: 1px solid #454550;
@@ -2337,5 +2337,35 @@ main:focus {
   }
   .fine {
     gap: 12px 18px;
+  }
+}
+@media (forced-colors: active) {
+  h1,
+  footer .signature span {
+    color: CanvasText;
+  }
+  .tabs button[aria-pressed='true'],
+  .days button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+  .track i {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj:hover canvas,
+  .pill:hover,
+  .jump:hover svg {
+    transform: none;
+  }
+  .why-title {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .hero h1:lang(de),
+  .hero h1:lang(fr) {
+    font-size: min(12vw, 76px);
   }
 }

@@ -11,7 +11,8 @@
     "start": "npm run build && python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
     "test": "npm run build && playwright test",
     "check": "prettier --check . && npm test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "cards": "node scripts/cards.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

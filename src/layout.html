@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="pl">
+<html lang="{{language}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{title}} — Cognify</title>
     <meta name="description" content="{{description}}" />
     <meta name="theme-color" content="#000" />
-    <meta name="robots" content="noindex" />
-    <link rel="stylesheet" href="{{root}}assets/site.css?v={{version}}" />
-    <script defer src="{{root}}assets/site.js?v={{version}}"></script>
+    <!--META-->
+    <link rel="preload" href="{{assets}}inter.woff" as="font" type="font/woff" crossorigin />
+    <link rel="icon" href="{{assets}}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{assets}}site.css?v={{version}}" />
+    <script defer src="{{assets}}site.js?v={{version}}"></script>
     <!--DEMO-->
   </head>
   <body id="start" data-page="{{slug}}">
@@ -56,12 +58,12 @@
         <nav id="links" aria-label="Główne menu"><!--NAV--></nav>
         <div class="actions">
           <details class="lang">
-            <summary aria-label="Wybierz język, aktualnie polski">
+            <summary aria-label="Wybierz język">
               <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" />
                 <ellipse cx="12" cy="12" rx="4" ry="10" />
                 <path d="M2 12h20" /></svg
-              >PL
+              >{{short}}
             </summary>
             <div><!--LANGUAGES--></div>
           </details>
