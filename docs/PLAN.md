@@ -7,6 +7,10 @@
 - [x] Animacje zależne od przewijania, tryb ograniczonego ruchu.
 - [x] Wspólny szablon, odtwarzalna kompilacja, testy przeglądarkowe oraz konfiguracja CI.
 
+### Wersja 4.0.1
+
+- [x] Usunąć widoczną krawędź poświaty nad stopką i wyrównać nagłówki do treści. Test w [scenariuszach przeglądarkowych](../tests/site.spec.cjs) sprawdza ciągłość koloru w dolnym marginesie pięciu sekcji po przewinięciu w dół i z powrotem. Obejmuje widok komputerowy, mobilny oraz ograniczenie ruchu.
+
 ### Wersja 4.0.0
 
 - [x] Trzy demonstracje z przykładowymi danymi. Można uruchomić analizę, przesunąć termin i zaplanować wpis bez zewnętrznych usług. Zmiana `9607aaa`.
