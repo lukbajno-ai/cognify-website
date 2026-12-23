@@ -1,6 +1,12 @@
 # Historia zmian
 
-## W przygotowaniu
+## v4.0.0 — interaktywne portfolio i sześć języków
+
+- Demonstracje skrzynki Andrzeja, harmonogramu TaskPilot i planera SocialBoost w przeglądarce.
+- „Dlaczego Cognify?”, animacja świetlnych pasm i nagłówka, interakcje w portfolio, ikony technologii, stopka i skrót klawiaturowy do treści.
+- Wszystkie 12 podstron w wersji polskiej, angielskiej, niemieckiej, francuskiej, norweskiej i węgierskiej.
+- Formularz HTTPS zgodny z polami formularza na cognify.pl. Test wysyłki przechwytuje żądanie lokalnie.
+- Wariant mobilny grafiki strony głównej, metadane, mapa witryny, 72 grafiki do udostępniania i indeksowanie włączane przy kompilacji produkcyjnej.
 
 - Wspólny szablon i osobne pliki treści dla 12 stron.
 - Budowanie wersji statycznej, automatyczne wersjonowanie adresów CSS i JS, kontrola formatowania i testy Playwright.

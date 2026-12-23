@@ -11,11 +11,12 @@
       <a class="pill" href="../contact/index.html?projekt=taskpilot"
         >Porozmawiajmy o projekcie <svg aria-hidden="true"><use href="#up" /></svg
       ></a>
+      <a class="demo-link" href="#demo">Wypróbuj demo ↓</a>
     </div>
     <canvas aria-hidden="true" data-shape="1" width="840" height="510"></canvas>
   </div>
 </section>
-<section class="dim">
+<section class="dim" id="demo">
   <div class="inner chapter">
     <p class="eyebrow">Przykład zastosowania</p>
     <h2>Premiera produktu za osiem tygodni</h2>
@@ -23,6 +24,50 @@
       Wprowadzasz datę premiery i cel. TaskPilot proponuje etapy i kolejność prac. Jeśli dostawca
       zmieni termin, od razu widzisz, które zadania trzeba przesunąć.
     </p>
+    <div class="workbench" hidden>
+      <div class="bar">
+        <strong
+          ><svg aria-hidden="true"><use href="#sun" /></svg>TaskPilot</strong
+        ><span>Symulacja</span>
+      </div>
+      <div class="console">
+        <div class="plan-controls">
+          <label for="delay">Opóźnienie dostawy w tygodniach</label>
+          <div class="range">
+            <input id="delay" type="range" min="0" max="3" value="0" step="1" /><output for="delay"
+              >+0</output
+            >
+          </div>
+          <p>Tydzień premiery</p>
+          <output class="launch" for="delay">08</output>
+        </div>
+        <div class="timeline">
+          <div>
+            <small>Tydzień</small
+            ><span class="scale" aria-hidden="true"
+              ><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i
+              ><i>11</i></span
+            >
+          </div>
+          <div>
+            <span>Projekt</span>
+            <div class="track"><i></i></div>
+          </div>
+          <div>
+            <span>Dostawa</span>
+            <div class="track"><i></i></div>
+          </div>
+          <div>
+            <span>Testy</span>
+            <div class="track"><i></i></div>
+          </div>
+          <div>
+            <span>Premiera</span>
+            <div class="track"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="inner chapter" id="mozliwosci">

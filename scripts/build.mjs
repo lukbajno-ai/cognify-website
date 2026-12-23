@@ -1,83 +1,128 @@
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { languages, codes, translator, escape } from './locales.mjs';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = (file) => readFileSync(file, 'utf8');
 const pages = JSON.parse(read('src/pages.json'));
 const layout = read('src/layout.html');
 const menu = ['solutions', 'process', 'stack', 'case', 'kariera', 'contact'];
-const languages = {
-  pl: 'Polski',
-  en: 'English',
-  de: 'Deutsch',
-  fr: 'Français',
-  no: 'Norsk',
-  hu: 'Magyar',
-};
-const escape = (text) =>
-  text
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+const base =
+  new URL(process.env.SITE_URL || 'https://cognify-podglad.dusky-ridge-7332.chatgpt.site/').origin +
+  '/';
+const indexable = process.env.INDEX_SITE === 'true';
+if (indexable && !process.env.SITE_URL) throw Error('Indeksowanie wymaga podania SITE_URL.');
 const version = createHash('sha256')
   .update(read('src/assets/site.css'))
   .update(read('src/assets/site.js'))
+  .update(read('src/assets/demos.js'))
   .digest('hex')
   .slice(0, 10);
-const results = new Map();
-for (const [slug, info] of Object.entries(pages)) {
-  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Niepoprawna nazwa strony ' + slug);
-  const root = slug === 'home' ? './' : '../';
-  const dir = slug === 'home' ? 'dist' : 'dist/' + slug;
-  const href = (key) => root + (key === 'home' ? '' : key + '/') + 'index.html';
-  const nav = menu
-    .map((key) => {
-      const active = (info.parent ?? slug) === key ? ' aria-current="page"' : '';
-      return '<a href="' + href(key) + '"' + active + '>' + escape(pages[key].title) + '</a>';
-    })
-    .join('\n');
-  const links = Object.entries(languages)
-    .map(([code, label]) => {
-      const url = code === 'pl' ? href(slug) : 'https://cognify.pl/' + info.translations[code];
-      return (
-        '<a href="' +
-        escape(url) +
-        '" hreflang="' +
-        code +
-        '" lang="' +
-        code +
-        '">' +
-        label +
-        '</a>'
-      );
-    })
-    .join('\n');
-  const fields = {
-    slug,
-    root,
-    title: info.title,
-    description: info.description,
-    version,
-    contact: slug === 'contact' ? '#napisz' : href('contact'),
+const route = (code, slug) =>
+  (code === 'pl' ? '' : code + '/') + (slug === 'home' ? '' : slug + '/');
+function metadata(code, slug, title, description) {
+  const url = base + route(code, slug);
+  const image = base + 'assets/share/' + code + '/' + slug + '.jpg';
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url,
+    inLanguage: code,
+    description,
+    image,
+    publisher: { '@type': 'Organization', name: 'Cognify', url: base },
   };
-  const output = layout
-    .replace(/\{\{(\w+)\}\}/g, (_, key) => escape(fields[key]))
-    .replace('<!--NAV-->', () => nav)
-    .replace('<!--LANGUAGES-->', () => links)
-    .replace('<!--PAGE-->', () => read('src/pages/' + slug + '.html'));
-  if (
-    !output.includes('<h1') ||
-    !output.includes('hreflang="pl"') ||
-    output.includes('/undefined"')
-  )
-    throw new Error('Niekompletna strona ' + slug);
-  results.set(dir, output);
+  return `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex'}"/>
+<link rel="canonical" href="${url}"/>
+${[...codes, 'x-default'].map((lang) => `<link rel="alternate" hreflang="${lang}" href="${base + route(lang === 'x-default' ? 'pl' : lang, slug)}"/>`).join('\n')}
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Cognify"/>
+<meta property="og:title" content="${title} — Cognify"/>
+<meta property="og:description" content="${description}"/>
+<meta property="og:url" content="${url}"/>
+<meta property="og:image" content="${image}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Cognify — ${title}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
+}
+const results = new Map();
+for (const code of codes) {
+  const { translate, html } = translator(code);
+  const frame = html(layout);
+  for (const [slug, info] of Object.entries(pages)) {
+    if (!/^[a-z0-9-]+$/.test(slug)) throw Error('Niepoprawna nazwa strony ' + slug);
+    const root = slug === 'home' ? './' : '../';
+    const siteRoot = code === 'pl' ? root : root + '../';
+    const href = (key) => root + route('pl', key) + 'index.html';
+    const nav = menu
+      .map((key) => {
+        const active = (info.parent ?? slug) === key ? ' aria-current="page"' : '';
+        return `<a href="${href(key)}"${active}>${translate(pages[key].title)}</a>`;
+      })
+      .join('\n');
+    const links = codes
+      .map((lang) => {
+        const current = lang === code ? ' aria-current="true"' : '';
+        return `<a href="${siteRoot + route(lang, slug)}index.html" hreflang="${lang}" lang="${lang}"${current}>${languages[lang]}</a>`;
+      })
+      .join('\n');
+    const title = translate(info.title),
+      description = translate(info.description);
+    const fields = {
+      slug,
+      root,
+      title,
+      description,
+      version,
+      language: code,
+      short: code.toUpperCase(),
+      assets: siteRoot + 'assets/',
+      contact: slug === 'contact' ? '#napisz' : href('contact'),
+    };
+    const localized = 'src/locales/' + code + '/' + slug + '.html';
+    const body = existsSync(localized)
+      ? read(localized)
+      : html(read('src/pages/' + slug + '.html'));
+    const output = frame
+      .replace('<!--NAV-->', () => nav)
+      .replace('<!--LANGUAGES-->', () => links)
+      .replace('<!--PAGE-->', () => body)
+      .replace(
+        '<!--DEMO-->',
+        info.parent === 'case'
+          ? '<script defer src="{{assets}}demos.js?v={{version}}"></script>'
+          : '',
+      )
+      .replace('<!--META-->', () => metadata(code, slug, title, description))
+      .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+        if (!Object.hasOwn(fields, key)) throw Error('Nieznane pole ' + key);
+        return fields[key];
+      });
+    if (!output.includes('<h1') || !output.includes('hreflang="pl"'))
+      throw Error('Niekompletna strona ' + slug);
+    results.set(route(code, slug), output);
+  }
 }
 rmSync('dist', { recursive: true, force: true });
 cpSync('src/assets', 'dist/assets', { recursive: true });
-for (const [dir, output] of results) {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(dir + '/index.html', output);
+for (const [path, output] of results) {
+  mkdirSync('dist/' + path, { recursive: true });
+  writeFileSync('dist/' + path + 'index.html', output);
 }
+const sitemap = [...results.keys()].map(
+  (path) => '<url><loc>' + escape(base + path) + '</loc></url>',
+);
+writeFileSync(
+  'dist/sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    sitemap.join('\n') +
+    '\n</urlset>\n',
+);
+writeFileSync(
+  'dist/robots.txt',
+  'User-agent: *\nAllow: /\n' + (indexable ? 'Sitemap: ' + base + 'sitemap.xml\n' : ''),
+);
 console.log('Zbudowano ' + results.size + ' stron w katalogu dist/.');

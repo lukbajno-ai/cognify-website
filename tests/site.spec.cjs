@@ -43,7 +43,7 @@ test('12 stron, menu, tytuły, proporcje i odnośniki', async ({ page }) => {
   }
   for (const target of new Set(targets)) {
     if (target.includes('#')) expect(fragments.has(target), target).toBe(true);
-    else expect(routes).toContain(target);
+    else expect(routes).toContain(target.replace(/^\/(en|de|fr|no|hu)\//, '/'));
   }
 });
 test('menu, przykłady, portfolio i dane do kontaktu', async ({ page }) => {
@@ -93,5 +93,125 @@ test('przewijanie, wybór rozdziałów i ograniczanie ruchu', async ({ page }) =
     await page.locator('.choice summary').last().click();
     await expect(page.locator('.choice details p').last()).toBeVisible();
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});
+test('interaktywne symulacje trzech projektów', async ({ page }) => {
+  await page.goto('/andrzej/');
+  await page.locator('.demo-link').click();
+  await page.locator('.queue button').click();
+  await expect(page.locator('.queue dd')).toHaveText(['0', '180', '20']);
+  await page.locator('.queue button').click();
+  await expect(page.locator('.queue button')).toBeEnabled();
+  await page.goto('/taskpilot/#demo');
+  await page.locator('#delay').press('End');
+  await expect(page.locator('.launch')).toHaveText('11');
+  await page.locator('#delay').press('Home');
+  await expect(page.locator('.launch')).toHaveText('08');
+  await page.goto('/socialboost/#demo');
+  const save = page.locator('.compose .pill');
+  await page.locator('#copy').fill('Test <b>publikacji</b>');
+  await expect(page.locator('.feed p')).toHaveText('Test <b>publikacji</b>');
+  await page.locator('.days button').first().click();
+  await page.locator('.days button').nth(2).click();
+  await expect(save).toBeDisabled();
+  await page.locator('.days button').last().click();
+  await save.click();
+  await expect(page.locator('.feed output')).toHaveText('✓ Pt.');
+  await page.locator('#copy').fill('Nowy wpis');
+  await expect(save).toBeEnabled();
+});
+test('wysyłka formularza zatrzymana przed serwerem', async ({ page }) => {
+  const destination = 'https://cognify.pl/contact-handler.php';
+  await page.route('https://**/*', (route) => route.fulfill({ status: 200, body: 'OK' }));
+  await page.goto('/contact/?projekt=taskpilot');
+  await expect(page.locator('.lang a[lang=en]')).toHaveAttribute('href', /projekt=taskpilot/);
+  const form = page.locator('form');
+  await expect(form).toHaveAttribute('action', destination);
+  await form.locator('[name=Name]').fill('Test formularza');
+  await form.locator('[name=Email]').fill('test@example.invalid');
+  await expect(form.locator('textarea')).toHaveValue(/TaskPilot/);
+  await expect(form.evaluate((el) => el.checkValidity())).resolves.toBe(false);
+  await form.locator('[name=Consent]').check();
+  const request = page.waitForRequest(destination);
+  await form.locator('[type=submit]').click();
+  const post = await request;
+  expect(post.method()).toBe('POST');
+  expect(post.postDataJSON()).toMatchObject({
+    Email: 'test@example.invalid',
+    Name: 'Test formularza',
+    Consent: 'Tak',
+    Message: expect.stringContaining('TaskPilot'),
+    _honey: '',
+  });
+});
+test('animacje, klawiatura i powrót na początek', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('#dlaczego h3')).toHaveCount(4);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.72, behavior: 'instant' }));
+  await expect
+    .poll(() => page.locator('.art img').evaluate((el) => +el.style.opacity))
+    .toBeLessThan(0.95);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(page.locator('.art img')).toHaveCSS('opacity', '1');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.art')).toHaveCSS('transform', 'none');
+  await page.locator('.signature a').click();
+  await expect(page.locator('.hero h1')).toBeInViewport();
+});
+test('zmiana języka zachowuje projekt', async ({ page }) => {
+  await page.goto('/socialboost/');
+  for (const lang of ['en', 'de', 'fr', 'hu', 'no', 'pl']) {
+    await page.locator('.lang summary').click();
+    await page.locator('.lang a[lang=' + lang + ']').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('h1')).toHaveText('SocialBoost');
+    await expect(page.locator('.lang a[aria-current]')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.workbench')).toBeVisible();
+  }
+});
+test('72 adresy, metadane, wersje językowe i szerokość tekstu', async ({ page }, info) => {
+  test.setTimeout(180000);
+  const languages = ['pl', 'en', 'de', 'fr', 'hu', 'no'];
+  const paths = languages.flatMap((code) =>
+    routes.map((path) => (code === 'pl' ? path : '/' + code + path)),
+  );
+  const fs = require('node:fs');
+  const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+  const images = new Set();
+  for (const path of paths) {
+    const html = fs.readFileSync('dist' + path + 'index.html', 'utf8');
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    expect(sitemap).toContain('<loc>' + canonical + '</loc>');
+    expect(new URL(canonical).pathname).toBe(path);
+    const image = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]).pathname;
+    expect(fs.existsSync('dist' + image)).toBe(true);
+    images.add(image);
+    expect(html.match(/rel="alternate"/g)).toHaveLength(7);
+    expect(html).not.toContain('{{');
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      const link = new URL(href, canonical);
+      if (link.origin === new URL(canonical).origin)
+        expect(paths).toContain(link.pathname.replace(/index\.html$/, ''));
+    }
+  }
+  expect(images.size).toBe(72);
+  if (info.project.name !== 'compact') return;
+  for (const path of paths) {
+    await page.goto(path);
+    const failures = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const elements = document.querySelectorAll(
+        'h1,h2,h3,.nav,.workbench,.tabs,.foot,main,.lead,.choice summary,.jobs summary,.features p',
+      );
+      return [...elements]
+        .filter((e) => e.scrollWidth > e.clientWidth + 2 && e.clientWidth)
+        .map((e) => [e.className || e.tagName, e.scrollWidth, e.clientWidth]);
+    });
+    expect.soft(failures, path).toEqual([]);
   }
 });

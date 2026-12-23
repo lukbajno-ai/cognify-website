@@ -24,3 +24,9 @@ convert .cache/flow.ppm -resize 2600 -quality 95 .cache/flow.webp
 ```
 
 Przed podmianą `src/assets/flow.webp` porównaj obraz w przeglądarce z animacją w `site.js`. Ruchome punkty świetlne powinny nadal podążać wzdłuż pasm.
+
+## Wersja 4
+
+Źródłem tłumaczeń regulaminu i polityki prywatności są publiczne dokumenty Cognify w katalogach `/{język}/terms/` i `/{język}/privacy/`. Zachowano zastrzeżenia dotyczące polskiej wersji wiążącej. Pominięto skrypty i elementy nawigacyjne poprzedniej strony. Przed produkcją konieczna jest weryfikacja dokumentów względem faktycznej obsługi zapytań.
+
+[Generator grafik](../scripts/cards.mjs) rysuje ilustracje do udostępniania za pomocą Canvas i wykorzystuje font Inter. Plik [Cognify-v4.jpg](media/Cognify-v4.jpg) pokazuje interaktywne panele na telefonie.
