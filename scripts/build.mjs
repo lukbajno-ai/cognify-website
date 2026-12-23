@@ -33,7 +33,9 @@ function metadata(code, slug, title, description) {
     image,
     publisher: { '@type': 'Organization', name: 'Cognify', url: base },
   };
-  return `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex'}"/>
+  // Przeglądarka musi poznać regułę przed pobraniem zewnętrznego CSS.
+  return `<style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+<meta name="robots" content="${indexable ? 'index,follow' : 'noindex'}"/>
 <link rel="canonical" href="${url}"/>
 ${[...codes, 'x-default'].map((lang) => `<link rel="alternate" hreflang="${lang}" href="${base + route(lang === 'x-default' ? 'pl' : lang, slug)}"/>`).join('\n')}
 <meta property="og:type" content="website"/>

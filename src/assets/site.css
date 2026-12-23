@@ -2374,3 +2374,21 @@ main:focus {
     font-size: min(12vw, 76px);
   }
 }
+
+/* Krótkie przenikanie podstron. Przeglądarka zachowuje nawigację, historię i kotwice. */
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    view-transition-name: navigation;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition-group(navigation) {
+    animation-duration: 160ms;
+  }
+  :root:active-view-transition .chapter:first-child,
+  :root:active-view-transition .hero h1 {
+    animation: none;
+  }
+}

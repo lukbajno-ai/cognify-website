@@ -269,3 +269,33 @@ test('ciągłość poświaty nad stopką przy przewijaniu w obu kierunkach', asy
     }
   }
 });
+
+test('przenikanie przy zmianie zakładki respektuje ograniczenie ruchu', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (event) => {
+      if (event.viewTransition) {
+        document.documentElement.dataset.transition = 'start';
+        event.viewTransition.ready.then(
+          () => {
+            document.documentElement.dataset.transition = 'ready';
+          },
+          () => {
+            document.documentElement.dataset.transition = 'skipped';
+          },
+        );
+      }
+    });
+  });
+  await page.goto('/process/');
+  const supports = await page.evaluate(
+    () => 'onpagereveal' in window && 'CSSViewTransitionRule' in window,
+  );
+  if (await page.locator('.menu').isVisible()) await page.locator('.menu').click();
+  await page.locator('nav a[href*="/solutions/"]').click();
+  await expect(page).toHaveURL(/\/solutions\/$/);
+  if (supports && info.project.name !== 'compact')
+    await expect(page.locator('html')).toHaveAttribute('data-transition', 'ready');
+  else await expect(page.locator('html')).not.toHaveAttribute('data-transition', 'ready');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/process\/$/);
+});
