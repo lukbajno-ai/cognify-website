@@ -61,9 +61,7 @@ test('menu, przykłady, portfolio i dane do kontaktu', async ({ page }) => {
     await page.locator('.proj').filter({ hasText: pages[slug].title }).click();
     await expect(page.locator('h1')).toHaveText(pages[slug].title);
     await page.locator('.showcase .pill').click();
-    await expect(page.locator('.compose-inquiry .project')).toHaveText(
-      new RegExp(pages[slug].title),
-    );
+    await expect(page.locator('form .project')).toHaveText(new RegExp(pages[slug].title));
     await expect(page.locator('textarea')).toHaveValue('');
     expect(await page.locator('form').evaluate((f) => f.checkValidity())).toBe(false);
     await page.locator('footer').getByText('Portfolio', { exact: true }).click();
@@ -133,14 +131,8 @@ test('wysyłka formularza zatrzymana przed serwerem', async ({ page }) => {
   await form.locator('[name=Name]').fill('Test formularza');
   await form.locator('[name=Email]').fill('test@example.invalid');
   await form.locator('textarea').fill('Chcę planować terminy zadań w projekcie.');
-  await form.locator('summary').click();
-  await form.locator('[name=Company]').fill('Firma testowa');
   await form.locator('[name=Phone]').fill('000000000');
-  await form.locator('.review').click();
-  await expect(form.locator('.sender')).toHaveText(
-    'Test formularza · test@example.invalid · Firma testowa · 000000000',
-  );
-  await expect(form.locator('.review-inquiry .project')).toContainText('TaskPilot');
+  await expect(form.locator('.project')).toContainText('TaskPilot');
   await form.locator('[type=submit]').click();
   await expect(form.locator('[name=Consent]')).toBeFocused();
   await expect(form.evaluate((el) => el.checkValidity())).resolves.toBe(false);
@@ -153,11 +145,9 @@ test('wysyłka formularza zatrzymana przed serwerem', async ({ page }) => {
     Email: 'test@example.invalid',
     Name: 'Test formularza',
     Consent: 'Tak',
-    Company: 'Firma testowa',
+    Company: '',
     Phone: '000000000',
-    Message: expect.stringMatching(
-      /TaskPilot\.\s+Zarządzanie projektami\s+Chcę planować terminy zadań w projekcie\./,
-    ),
+    Message: expect.stringMatching(/TaskPilot\.\s+Chcę planować terminy zadań w projekcie\./),
     _next: 'https://cognify.pl/dziekujemy/',
     _subject: 'Nowe zapytanie z cognify.pl',
     _honey: '',
@@ -212,6 +202,7 @@ test('72 adresy, metadane, wersje językowe i szerokość tekstu', async ({ page
     images.add(image);
     expect(html.match(/rel="alternate"/g)).toHaveLength(7);
     expect(html).not.toContain('{{');
+    expect(html).not.toContain('cognify-demo');
     for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const link = new URL(href, canonical);
       if (link.origin === new URL(canonical).origin)
@@ -341,114 +332,73 @@ test('odnośniki z oferty otwierają właściwe przykłady i panele', async ({ p
     if (selector === '#panel') await expect(page.locator('#panel')).toBeVisible();
   }
 });
-test('kontakt dostosowuje pytania i zachowuje szkice do czasu wyczyszczenia', async ({
-  page,
-}, info) => {
+test('kontakt wymaga tylko imienia i nazwiska, e-maila oraz zgody', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.fulfill({ status: 200, body: 'OK' }));
   await page.goto('/contact/');
-  await expect(page.locator('#napisz')).toBeVisible();
-  await expect(page.locator('.topics button')).toHaveCount(5);
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
-  const posts = [];
-  await page.route('**/*', (route) => {
-    if (route.request().method() === 'POST') {
-      posts.push(route.request().url());
-      return route.abort();
-    }
-    return route.continue();
-  });
-  const topics = page.locator('.topics button');
-  const draft = page.locator('#draft');
-  const questions = new Set(),
-    samples = new Set();
-  const shot = async (n) => {
-    await page.evaluate(async () => {
-      await Promise.allSettled(document.getAnimations().map((anim) => anim.finished));
-    });
-    await info.attach('kontakt-' + n, { body: await page.screenshot(), contentType: 'image/png' });
-  };
-  await page.evaluate(() => document.fonts.ready);
-  await shot(1);
-  for (const i of [1, 0, 2, 3, 4]) {
-    await topics.nth(i).press('Enter');
-    await expect(page.locator('.topic-line strong')).toHaveText(
-      await topics
-        .nth(i)
-        .textContent()
-        .then((s) => s.trim()),
-    );
-    const question = page.locator('label[for=draft] span:visible');
-    questions.add(await question.innerText());
-    await expect(draft).toHaveValue('');
-    await page.locator('.review').click();
-    await expect(draft).toBeFocused();
-    await page.locator('.sample').click();
-    await expect(draft).toBeInViewport({ ratio: 0.8 });
-    samples.add(await draft.inputValue());
-    await page.locator('.change-topic').click();
-  }
-  expect(questions.size).toBe(5);
-  expect(samples.size).toBe(5);
-  await topics.nth(1).click();
-  await expect(draft).toHaveValue(/Faktury/);
-  const person = page.locator('[name=Name]'),
-    email = page.locator('[name=Email]');
-  await expect(person).toHaveValue('');
-  await expect(email).toHaveValue('');
-  await shot(2);
-  await page.locator('.review').click();
-  await expect(person).toBeFocused();
-  await person.fill(' a ');
-  await page.locator('.review').click();
-  await expect(person).toBeFocused();
-  await person.fill('Osoba Testowa');
+  const form = page.locator('#napisz');
+  await expect(form.locator('button')).toHaveCount(1);
+  await expect(form.locator('select, input[type=radio], .counter, .topics')).toHaveCount(0);
+  await expect(form.locator(':required')).toHaveCount(3);
+  await expect(form.locator('textarea')).toHaveValue('');
+  await expect(form.locator('textarea')).not.toHaveAttribute('minlength', /.+/);
+  const name = form.locator('[name=Name]'),
+    email = form.locator('[name=Email]');
+  await name.fill(' a ');
+  await form.locator('button').click();
+  await expect(name).toBeFocused();
+  await name.fill('Test formularza');
   await email.fill('test');
-  await page.locator('.review').click();
+  await form.locator('button').click();
   await expect(email).toBeFocused();
-  await email.fill('osoba@example.invalid');
-  await page.locator('.review').click();
-  await expect(page.locator('.message-copy')).toHaveText(/Faktury/);
-  await shot(3);
-  await page.locator('[name=Consent]').check();
-  await page.locator('.edit').click();
-  await draft.fill('Chcę weryfikować 100 faktur co tydzień.');
-  await page.locator('.review').click();
-  await expect(page.locator('.message-copy')).toContainText('100 faktur');
-  await expect(page.locator('[name=Consent]')).not.toBeChecked();
-  await page.locator('.restart').click();
-  await expect(person).toHaveValue('');
-  await expect(email).toHaveValue('');
-  await topics.nth(1).click();
-  await expect(draft).toHaveValue('');
-  expect(posts).toEqual([]);
-  expect(page.url()).toMatch(/contact\/$/);
+  await email.fill('test@example.invalid');
+  await form.locator('[name=Consent]').check();
+  await expect(form.evaluate((el) => el.checkValidity())).resolves.toBe(true);
+  await form.locator('textarea').fill('CRM');
+  await expect(form.evaluate((el) => new FormData(el).get('Message'))).resolves.toContain('CRM');
+  await form.locator('textarea').fill('');
+  const pending = page.waitForRequest('https://cognify.pl/contact-handler.php');
+  await form.locator('button').press('Enter');
+  const sent = await pending;
+  expect(sent.method()).toBe('POST');
+  expect(sent.postDataJSON()).toMatchObject({
+    Name: 'Test formularza',
+    Email: 'test@example.invalid',
+    Message: 'Proszę o kontakt w sprawie bezpłatnej rozmowy.',
+    Phone: '',
+    Consent: 'Tak',
+    _honey: '',
+  });
 });
-test('stare adresy kierują do formularza w wybranym języku', async ({ page }) => {
-  await page.goto('/contact/wybor/');
-  await expect(page).toHaveURL(/\/contact\/$/);
-  for (const lang of ['en', 'de', 'fr', 'hu', 'no']) {
-    await page.goto('/' + lang + '/contact/wybor/');
-    await expect(page).toHaveURL(new RegExp('/' + lang + '/contact/$'));
+test('stare linki prowadzą do prostego formularza w odpowiednim języku', async ({ page }) => {
+  for (const lang of ['pl', 'en', 'de', 'fr', 'hu', 'no']) {
+    const prefix = lang === 'pl' ? '/' : '/' + lang + '/';
+    await page.goto(prefix + 'contact/wybor/');
+    await expect(page).toHaveURL(new RegExp(prefix + 'contact/$'));
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.locator('.topics button')).toHaveCount(5);
-    await page.locator('.topics button').first().click();
-    await page.locator('.sample').click();
-    await page.locator('[name=Name]').fill('Osoba Testowa');
-    await page.locator('[name=Email]').fill('osoba@example.invalid');
-    await page.locator('.review').click();
-    await expect(page.locator('[name=Consent]')).toBeVisible();
-    await expect(page.locator('.message-copy')).toBeVisible();
+    const form = page.locator('#napisz');
+    await expect(form.locator('button')).toBeVisible();
+    await expect(form.locator('textarea')).toBeVisible();
+    await expect(form.locator('[name=_next]')).toHaveValue(
+      'https://cognify.pl' + (lang === 'pl' ? '/dziekujemy/' : prefix + 'thanks/'),
+    );
+    await expect(form.locator('.consent a')).toHaveAttribute(
+      'href',
+      new URL(prefix + 'polityka-prywatnosci/', page.url()).href,
+    );
+    const message = await form.evaluate((el) => new FormData(el).get('Message'));
+    expect(message.length).toBeGreaterThanOrEqual(20);
+    if (lang !== 'pl') expect(message).not.toContain('Proszę o kontakt');
+    await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await expect(page.locator('.actions .pill')).toHaveAttribute('href', '#napisz');
   }
 });
-
-test('zmiana tematu usuwa powiązanie z wybranym projektem', async ({ page }) => {
-  await page.goto('/contact/?projekt=taskpilot');
-  await page.locator('.change-topic').click();
-  await page.locator('.topics button').first().click();
-  await expect(page.locator('.project').first()).toBeHidden();
-  await expect(page).toHaveURL(/contact\/$/);
+test('kontakt z dawnej strony i nieznany projekt', async ({ page }) => {
+  await page.goto('/#contact');
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await page.goto('/contact/?projekt=nieznany');
+  await expect(page.locator('form .project')).toBeHidden();
   await expect(page.locator('.lang a[lang=en]')).not.toHaveAttribute('href', /projekt/);
+  await expect(page.locator('form textarea')).toBeEditable();
 });
