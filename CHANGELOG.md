@@ -1,5 +1,11 @@
 # Historia zmian
 
+## v4.3.0 — prosty kontakt i przygotowanie migracji
+
+- Usunięto wybór kategorii i trzy kroki we wszystkich językach. Telefon i opis są opcjonalne. Pozostawiono zgodę, animowaną falę i możliwość zapytania o projekt z portfolio.
+- Powiązano formularze ze stronami podziękowania w odpowiednich językach. Doprecyzowano przebieg pierwszej rozmowy i termin odpowiedzi.
+- Poprawiono opisy stanowisk, nazwę domeny w dokumentach i odnośniki. Przygotowano [przegląd treści](docs/TRESCI.md), [plan zmiany strony](docs/WDROZENIE.md) oraz testy przekierowań i wysyłki formularza.
+
 ## v4.2.0 — kontakt w trzech krokach
 
 - W zakładce „Kontakt” można wybrać temat, opisać zadanie i sprawdzić wiadomość przed wysłaniem. Każdy temat ma własne pytanie, przykład i szkic.
