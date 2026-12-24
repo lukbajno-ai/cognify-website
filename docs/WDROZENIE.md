@@ -22,6 +22,8 @@ node scripts/check-migration.mjs
 
 ## 2. Linki i przekierowania
 
+[Kontrola adresów na dotychczasowym serwerze](kontrola-adresow.csv) obejmuje pierwszą odpowiedź na każde z 84 żądań HTTPS bez podążania za przekierowaniami. Dla 36 adresów otrzymano kod 200. Kolejne 36 zwróciło 301 z celem HTTP zamiast HTTPS. Pozostałe 12 adresów zwróciło 404. Dotyczy to odnośników do ofert pracy i staży we wszystkich sześciu językach. Po podmianie sprawdzić, czy żaden adres nie przekierowuje do HTTP.
+
 [Mapa adresów](adresy.csv) obejmuje wszystkie 84 pozycje z dotychczasowej [mapy witryny](https://cognify.pl/sitemap.xml). Sześć stron głównych zachowuje adres, 46 ścieżek zyskuje końcowy ukośnik, a 32 prowadzą do zmienionych ścieżek lub sekcji. Nowa mapa zawiera 72 strony. Oferty i staże mają wspólną stronę kariery w każdym języku.
 
 - Dla Apache z mod_rewrite plik [apache-przekierowania.conf](apache-przekierowania.conf) zawiera przykład do scalenia z regułami w głównym pliku `.htaccess`. Nie zastępować całego pliku. Zachować reguły bezpieczeństwa. Usunąć konfliktujące przepisywanie podstron po teście na kopii. Dla innego serwera użyć tabeli CSV w odpowiedniej konfiguracji.
