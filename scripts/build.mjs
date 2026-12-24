@@ -82,6 +82,7 @@ for (const code of codes) {
       description,
       version,
       language: code,
+      thanks: code === 'pl' ? 'dziekujemy' : code + '/thanks',
       short: code.toUpperCase(),
       assets: siteRoot + 'assets/',
       contact: slug === 'contact' ? '#napisz' : href('contact'),

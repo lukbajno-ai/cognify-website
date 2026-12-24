@@ -45,7 +45,7 @@ export function translator(code) {
     return source
       .replace(/>([^<>]+)</g, (_, text) => '>' + translate(text) + '<')
       .replace(
-        /(aria-label|placeholder|data-interest)="([^"]+)"/g,
+        /(aria-label|placeholder|data-interest|data-request)="([^"]+)"/g,
         (_, attr, text) => attr + '="' + translate(text) + '"',
       );
   }
