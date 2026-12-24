@@ -53,17 +53,19 @@ Jeżeli system ma już zgodną wersję Chromium, można użyć `CHROMIUM_PATH=/u
 - Przełącznik języka zachowuje bieżącą podstronę. Polska wersja jest w katalogu głównym. Pozostałe są pod `/en/`, `/de/`, `/fr/`, `/no/` i `/hu/`.
 - Indeksowanie wyłącza znacznik `noindex`. Projekt nie ma automatycznego wdrożenia na produkcję.
 
-## Kontakt w trzech krokach
+## Kontakt
 
-![Trzy kroki na telefonie](docs/media/Kontakt-v4.2.jpg)
+[Formularz w podglądzie](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/) mieści się na jednej stronie. Wymaga imienia i nazwiska, adresu e-mail i zgody. Telefon i opis firmy są opcjonalne. Link z portfolio zachowuje nazwę projektu. Dotychczasowy adres `/contact/wybor/` prowadzi do tego samego formularza.
 
-1. Otwórz [Kontakt](https://cognify-podglad.dusky-ridge-7332.chatgpt.site/contact/) i wybierz jeden z pięciu tematów. Link z portfolio otwiera od razu opis z nazwą projektu.
-2. Napisz, co chcesz zautomatyzować, albo wybierz „Wstaw przykład” i dostosuj tekst. Wpisz imię, nazwisko i e-mail. Firmę i telefon możesz dodać w rozwijanej sekcji.
-3. Kliknij „Zobacz podsumowanie”. Możesz wrócić do edycji lub wyczyścić wszystkie szkice. Po zaznaczeniu zgody przycisk „Wyślij zapytanie” przekazuje dane do Cognify. Aby obejrzeć formularz bez wysyłania, zakończ na podsumowaniu.
+![Kontakt na komputerze i telefonie](docs/media/Kontakt-v4.3.jpg)
 
-Szkice pozostają w pamięci otwartej strony. Zmiana tematu usuwa powiązanie z wybranym projektem. Stare odnośniki do `/contact/wybor/` kierują do formularza w odpowiednim języku. Mapa witryny zawiera 72 strony.
+[Szablon](src/pages/contact.html), [style](src/assets/contact.css) i [obsługa formularza](src/assets/contact.js) są wspólne dla sześciu języków. Do pola wiadomości skrypt dodaje prośbę o rozmowę. Kliknięcie przycisku w podglądzie wysyła dane do właściwego serwera Cognify. Testy automatyczne przechwytują żądanie przed serwerem.
 
-Pliki formularza obejmują [szablon HTML](src/pages/contact.html), [style](src/assets/contact.css) oraz [obsługę kroków i wysyłki](src/assets/contact.js). Testy sprawdzają zawartość żądania POST bez dostarczania wiadomości.
+## Migracja na cognify.pl
+
+[Przegląd treści](docs/TRESCI.md) · [Procedura podmiany strony i przywracania kopii](docs/WDROZENIE.md) · [Mapa adresów](docs/adresy.csv)
+
+Polecenie `npm run check` sprawdza m.in. kompletność mapy 84 dawnych adresów i docelowych sekcji. Obsługę PHP oraz strony podziękowania trzeba zachować na hostingu.
 
 ## Utrzymanie wersji językowych i SEO
 

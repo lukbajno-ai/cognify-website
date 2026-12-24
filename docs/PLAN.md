@@ -7,6 +7,12 @@
 - [x] Animacje zależne od przewijania, tryb ograniczonego ruchu.
 - [x] Wspólny szablon, odtwarzalna kompilacja, testy przeglądarkowe oraz konfiguracja CI.
 
+### Wersja 4.3.0
+
+- [x] Udostępnić jeden formularz bez kategorii i etapów w sześciu językach. Do wysłania wystarczą imię i nazwisko, e-mail i zgoda. Zmiana `84747ee`.
+- [x] Sprawdzić dane spółki i treści, usunąć roboczą nazwę domeny. Zmiana `bbd6fd0`. Pozostałe decyzje opisuje [przegląd treści](TRESCI.md).
+- [x] Przygotować [procedurę zmiany serwisu](WDROZENIE.md), mapę 84 ścieżek i testy docelowych adresów. Zmiana `411cc3b`. Przełączenie produkcji pozostaje osobnym zadaniem.
+
 ### Wersja 4.2.0
 
 - [x] Ustawić kontakt w trzech krokach jako domyślny w sześciu językach. Pola danych pozostają puste, a podsumowanie pozwala wrócić do edycji i wymaga zgody przed wysłaniem. Zmiana `fd95183`.

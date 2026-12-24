@@ -1,7 +1,7 @@
 {
   "name": "cognify-website",
   "private": true,
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "Strona Cognify.pl w sześciu językach",
   "engines": {
     "node": ">=22"
@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "npm run build && python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
-    "test": "npm run build && playwright test",
+    "test": "npm run build && node scripts/check-migration.mjs && playwright test",
     "check": "prettier --check . && npm test",
     "format": "prettier --write .",
     "cards": "node scripts/cards.mjs"
